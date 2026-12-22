@@ -1,0 +1,99 @@
+[project]
+name = "triage-bench"
+version = "0.1.0"
+description = "A measured AI triage copilot for banking customer support: classical vs embedding vs LLM intent classification, with calibrated escalation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Joshua Grant" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "statsmodels>=0.14.2",
+    "sentence-transformers>=5.0",
+    "torch>=2.4",
+    "matplotlib>=3.9",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "httpx>=0.27",
+    "anthropic>=0.60",
+    "streamlit>=1.40",
+]
+
+[project.scripts]
+triage-bench = "triage_bench.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pandas-stubs>=2.2",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/triage_bench"]
+
+# CPU-only torch on Linux (CI, Spaces) keeps installs small; macOS wheels are CPU/MPS already.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["S101", "S603", "S607", "S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["triage_bench"]
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+# Plotting is excluded from strict typing (PRD §9).
+module = ["triage_bench.plots"]
+strict = false
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+disallow_any_generics = false
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "sentence_transformers.*", "statsmodels.*", "scipy.*", "matplotlib.*", "streamlit.*", "joblib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: slower integration tests"]
+
+[tool.coverage.run]
+source = ["triage_bench"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

@@ -1,0 +1,40 @@
+# triage-bench defaults. Every tunable lives here so runs are reproducible.
+seed: 42
+
+data:
+  banking77_base_url: https://huggingface.co/datasets/PolyAI/banking77/resolve/main/data
+  val_fraction: 0.10
+
+eval:
+  bootstrap_resamples: 1000
+  ece_bins: 15
+  llm_sample_per_class: 10      # 10 x 77 = 770 test messages for LLM runs
+  top_confused_pairs: 15
+  examples_per_pair: 3
+
+models:
+  tfidf_lr:
+    C_grid: [1, 3, 10, 30, 100]
+  embed_lr:
+    encoder: BAAI/bge-small-en-v1.5
+    C_grid: [0.3, 1, 3, 10, 30]
+  llm_fewshot_knn:
+    k: 10
+
+llm:
+  provider: claude_code
+  model: haiku
+  concurrency: 4
+  max_retries: 4
+  pilot_calls: 20
+  self_consistency:
+    n_samples: 3
+    temperature: 0.7
+    n_messages: 300
+
+escalation:
+  target_accuracy: 0.97
+
+replies:
+  n_eval: 100
+  kb_top_k: 3

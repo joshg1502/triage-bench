@@ -1,0 +1,21 @@
+# API prices in USD per million tokens, used to compute "API-equivalent cost"
+# for the anthropic and openai_compatible providers.
+#
+# YOU maintain this file. These values are placeholders to check against the
+# provider's current pricing page before trusting any cost figure. They are not
+# authoritative. The claude_code provider ignores this file: it uses the
+# total_cost_usd that the Claude Code CLI reports.
+currency: USD
+models:
+  claude-haiku-5-5:
+    input_per_mtok: 1.00
+    output_per_mtok: 5.00
+  claude-sonnet-5-5:
+    input_per_mtok: 3.00
+    output_per_mtok: 15.00
+  claude-opus-5-5:
+    input_per_mtok: 5.00
+    output_per_mtok: 25.00
+  mock:
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0

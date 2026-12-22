@@ -1,0 +1,11 @@
+# Intents that always go to a human, whatever the classifier's confidence (PRD §6.3).
+# Default: suspected fraud, a compromised card, or a dispute.
+always_human:
+  - compromised_card
+  - lost_or_stolen_card
+  - lost_or_stolen_phone
+  - card_payment_not_recognised
+  - cash_withdrawal_not_recognised
+  - direct_debit_payment_not_recognised
+  - transaction_charged_twice
+  - request_refund
