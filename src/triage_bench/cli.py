@@ -79,8 +79,14 @@ def train(
     ctx: typer.Context,
     model: Annotated[list[str] | None, typer.Option(help="tfidf_lr and/or embed_lr.")] = None,
 ) -> None:
-    """Fit the non-LLM models and save them to models/."""
-    _not_yet(2)
+    """Fit the non-LLM models (C tuned on validation) and save them to models/."""
+    from triage_bench.pipeline import LOCAL_MODELS, train_local
+
+    names = model or list(LOCAL_MODELS)
+    bad = set(names) - set(LOCAL_MODELS)
+    if bad:
+        raise typer.BadParameter(f"not trainable: {sorted(bad)}")
+    train_local(_state(ctx).config, names, log=typer.echo)
 
 
 @app.command()
@@ -89,12 +95,41 @@ def evaluate(
     split: Annotated[str, typer.Option(help="val or test.")] = "val",
     models: Annotated[list[str] | None, typer.Option(help="Models to evaluate.")] = None,
     llm_sample: Annotated[
-        int | None, typer.Option(help="LLM test sample size (per-class x 77).")
+        int | None, typer.Option(help="LLM sample size per class (x 77 messages).")
     ] = None,
     yes: Annotated[bool, typer.Option("--yes", help="Confirm LLM usage.")] = False,
 ) -> None:
-    """Evaluate classifiers on a split."""
-    _not_yet(2)
+    """Evaluate classifiers on a split and write the benchmark, McNemar and error reports."""
+    from triage_bench.pipeline import LOCAL_MODELS, predict_local, summarise
+
+    if split not in ("val", "test"):
+        raise typer.BadParameter("split must be val or test")
+    state = _state(ctx)
+    cfg = state.config
+    names = models or list(LOCAL_MODELS)
+    local = [m for m in names if m in LOCAL_MODELS]
+    llm = [m for m in names if m not in LOCAL_MODELS]
+    if llm:
+        _not_yet(3)
+    if split == "test":
+        _not_yet(5)
+    predict_local(cfg, split, local, log=typer.echo)
+    bench = summarise(cfg, split, names, llm, llm_sample)
+    typer.echo(_bench_summary(bench))
+
+
+def _bench_summary(bench: object) -> str:
+    import pandas as pd
+
+    assert isinstance(bench, pd.DataFrame)
+    lines = []
+    for _, r in bench.iterrows():
+        lines.append(
+            f"{r['model']:<18} {r['sample']:<34} acc {100 * r['accuracy']:5.1f} "
+            f"[{100 * r['accuracy_lo']:.1f}, {100 * r['accuracy_hi']:.1f}]  "
+            f"macro-F1 {100 * r['macro_f1']:5.1f}  ECE {r['ece']:.3f}"
+        )
+    return "\n".join(lines)
 
 
 @app.command()
