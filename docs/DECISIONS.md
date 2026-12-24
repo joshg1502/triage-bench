@@ -115,3 +115,39 @@ the shortfall and the need for a safety margin.
   for "A colleague will follow up", which the rubric says is always supported).
 - Proportions use 95% Wilson intervals, which behave better than the bootstrap for small
   counts and rates near 0.
+
+## D16. CFPB data source: the FOIA narratives archive, downloaded by hand (stage 7)
+Checked on 24 December 2026. The live bulk CSV (`files.consumerfinance.gov/ccdb/
+complaints.csv.zip`, updated daily) is still published, but **it no longer has the
+"Consumer complaint narrative" column**, and the search API no longer returns
+`complaint_what_happened`. The CFPB stopped publishing narratives on 14 August 2026 and
+moved those published before then to the FOIA reading-room "Consumer Complaint Database
+Narratives Archive" (21 fixed ZIP exports, December 2011 to August 2026). That archive is
+the PRD's named fallback, and because its files are fixed it is more reproducible than the
+live database ever was. Its host (Akamai) refuses scripted downloads ("Access Denied", even
+with browser headers), so the owner downloads the exports in a browser into
+`data/cfpb/raw/`, and `triage-bench data fetch --cfpb` (or `scripts/fetch_cfpb.py`)
+samples from them. The manifest records the file names and SHA-256 hashes.
+Consequences:
+- Only current product names are used ("Checking or savings account", "Credit card",
+  "Money transfer, virtual currency, or money service"), so labels mean the same thing
+  across the sample.
+- The 500-row LLM evaluation sample is committed as `data/cfpb_llm_sample.csv` (CFPB data
+  is public domain), so the complaint-LLM numbers replay from the cache on a fresh clone
+  without the archive. The TF-IDF and embedding baselines need the archive to retrain.
+- TF-IDF on CFPB uses word 1-2 grams only: character n-grams on 14,000 long narratives were
+  too slow for the benefit.
+
+## D17. Vulnerability candidate pool design (stage 7)
+- 100 CFPB narratives (training split only, so no complaint-routing test narrative is
+  reused) and 100 Banking77 training messages. In each source, half are random and half are
+  keyword pre-filter hits. Random sampling alone would give very few positives (both
+  datasets are mostly routine), so recall could not be measured. The stratum is recorded,
+  and the README says precision on this enriched set is not precision on live traffic.
+- 100 synthetic messages: 15 for each of the five categories plus 25 hard negatives
+  (messages a keyword filter would wrongly flag). They are marked `synthetic=true` and
+  reported separately.
+- The labelling tool hides the source, stratum and keyword hits, so they can't bias labels.
+- The pool is shuffled once with seed 42, so labelling order doesn't follow the source.
+- The LLM probability threshold for recall >= 0.95 is chosen on the same labels it is
+  scored on (there are too few to split), and the report says this is optimistic.

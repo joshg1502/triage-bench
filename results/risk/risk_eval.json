@@ -1,0 +1,33 @@
+{
+  "complaint_flag": {
+    "banking77_val_flag_rate": {
+      "high": 0.0038229501648972116,
+      "k": 0,
+      "low": 0.0,
+      "n": 1001,
+      "value": 0.0
+    },
+    "cfpb_recall": null
+  },
+  "complaints": null,
+  "llm_usage": {
+    "api_equivalent_cost_usd": 0.0,
+    "cache_hits": 0,
+    "failures": 0,
+    "input_tokens": 0,
+    "live_calls": 0,
+    "model_ids": [],
+    "output_tokens": 0
+  },
+  "vulnerability": {
+    "categories": [
+      "financial_difficulty",
+      "bereavement",
+      "health",
+      "coercion_scam",
+      "capability_language"
+    ],
+    "metrics": null,
+    "status": "pending"
+  }
+}

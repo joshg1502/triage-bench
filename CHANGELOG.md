@@ -18,3 +18,11 @@
 - `reply.py` (retrieval, drafting, judge rubric) and `replies_eval.py`; `triage-bench replies evaluate`.
 - `scripts/review_replies.py` for the 30-reply human review; agreement reported as pending until labelled.
 - Validation result: policy invention rate 8.0% [4.1, 15.0] on 100 replies.
+
+## Stage 7: complaints, vulnerability pool and labelling tool, RISK.md
+
+- CFPB loader for the FOIA narratives archive (the live database no longer publishes narratives; D16), reproducible family-stratified sample, complaint routing (TF-IDF, embeddings, LLM on 500 rows).
+- Vulnerability flag: keyword pre-filter plus LLM detector; candidate pool builder (200 sampled + 100 synthetic); `scripts/label_vulnerability.py`; recall-first evaluation.
+- Formal-complaint keyword flag, measured on Banking77 and CFPB.
+- `triage-bench risk pool` and `triage-bench risk evaluate`; `results/risk_eval.md`; `docs/RISK.md`.
+- Pending: the CFPB archive files (manual browser download), then the pool, complaint results, and Joshua's labels.

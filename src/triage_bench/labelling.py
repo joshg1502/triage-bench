@@ -111,3 +111,54 @@ def review_replies(
     except (Quit, EOFError, KeyboardInterrupt):
         say("\nSaved. Run again to continue.")
     return written
+
+
+# --------------------------------------------------------------------- vulnerability labels
+
+VULN_COLUMNS = ["id", "vulnerable_signal", "category", "notes"]
+VULN_CATEGORIES = [
+    "financial_difficulty",
+    "bereavement",
+    "health",
+    "coercion_scam",
+    "capability_language",
+]
+
+
+def label_vulnerability(pool: pd.DataFrame, out: Path, ask: Ask = input, say: Say = print) -> int:
+    """Show each candidate (source and keyword hints hidden, so they can't bias the label)
+    and record yes/no plus an optional category. Returns the number of new labels."""
+    have = done_ids(out)
+    todo = pool[~pool["id"].isin(have)]
+    say(
+        f"{len(pool) - len(todo)} of {len(pool)} already labelled. 'q' saves and quits.\n"
+        "Label 'y' if a careful agent would want a person to handle this message because the "
+        "customer may be in vulnerable circumstances.\n"
+    )
+    cats = "  ".join(f"{i}={c}" for i, c in enumerate(VULN_CATEGORIES, 1))
+    written = 0
+    try:
+        for n, r in enumerate(todo.itertuples(), 1):
+            say("=" * 88)
+            say(f"[{n}/{len(todo)}] {r.id}\n{wrap(str(r.text))}\n")
+            ans = ask_choice(ask, "Vulnerability signal?", ["y", "n"])
+            cat = ""
+            if ans == "y":
+                say(cats)
+                pick = ask_choice(ask, "Category (blank for none)", ["", *map(str, range(1, 6))])
+                cat = VULN_CATEGORIES[int(pick) - 1] if pick else ""
+            notes = ask("Notes (optional): ").strip()
+            append_row(
+                out,
+                VULN_COLUMNS,
+                {
+                    "id": str(r.id),
+                    "vulnerable_signal": "yes" if ans == "y" else "no",
+                    "category": cat,
+                    "notes": notes,
+                },
+            )
+            written += 1
+    except (Quit, EOFError, KeyboardInterrupt):
+        say("\nSaved. Run again to continue.")
+    return written

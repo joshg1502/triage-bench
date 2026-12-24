@@ -23,6 +23,7 @@ data/*
 !data/vulnerability_labels.csv
 !data/vulnerability_candidates.csv
 !data/reply_review_labels.csv
+!data/cfpb_llm_sample.csv
 models/
 .cache/
 

@@ -20,9 +20,11 @@ app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 data_app = typer.Typer(no_args_is_help=True, help="Fetch datasets.")
 replies_app = typer.Typer(no_args_is_help=True, help="Reply drafting.")
 demo_app = typer.Typer(no_args_is_help=True, help="Demo helpers.")
+risk_app = typer.Typer(no_args_is_help=True, help="Complaints and vulnerability.")
 app.add_typer(data_app, name="data")
 app.add_typer(replies_app, name="replies")
 app.add_typer(demo_app, name="demo")
+app.add_typer(risk_app, name="risk")
 
 
 class LLMMode(StrEnum):
@@ -76,7 +78,18 @@ def data_fetch(
     for name, digest in hashes.items():
         typer.echo(f"{name}  sha256={digest[:16]}…")
     if cfpb:
-        _not_yet(7)
+        from triage_bench.risk.cfpb import fetch_cfpb
+
+        try:
+            fetch_cfpb(
+                cfg.paths.data / "cfpb" / "raw",
+                cfg.paths.data / "cfpb",
+                seed=cfg.seed,
+                log=typer.echo,
+            )
+        except (FileNotFoundError, ValueError) as e:
+            typer.secho(str(e), fg=typer.colors.RED, err=True)
+            raise typer.Exit(1) from e
 
 
 @app.command()
@@ -285,6 +298,48 @@ def replies_evaluate(
         f"[{100 * p['low']:.1f}, {100 * p['high']:.1f}] ({p['k']} of {p['n']}). "
         f"Human agreement: {m['human_agreement']['status']}."
     )
+    _print_usage(client)
+
+
+@risk_app.command("pool")
+def risk_pool(
+    ctx: typer.Context,
+    yes: Annotated[bool, typer.Option("--yes", help="Confirm real LLM usage.")] = False,
+    force: Annotated[bool, typer.Option(help="Rebuild even if labels exist.")] = False,
+    run_id: Annotated[str | None, typer.Option(help="Name of the LLM cache file.")] = None,
+) -> None:
+    """Build the 300-message vulnerability candidate pool (generates 100 synthetic messages)."""
+    from triage_bench.risk.run import make_pool
+
+    state = _state(ctx)
+    cfg = state.config
+    client = make_llm_client(cfg, state.llm_mode.value, run_id or "risk-pool")
+    with _llm_errors():
+        try:
+            make_pool(cfg, client, gated_runner(client, yes, None, cfg), force, log=typer.echo)
+        except (FileNotFoundError, FileExistsError) as e:
+            typer.secho(str(e), fg=typer.colors.RED, err=True)
+            raise typer.Exit(1) from e
+    _print_usage(client)
+
+
+@risk_app.command("evaluate")
+def risk_evaluate(
+    ctx: typer.Context,
+    yes: Annotated[bool, typer.Option("--yes", help="Confirm real LLM usage.")] = False,
+    budget: Annotated[float | None, typer.Option(help="Budget cap in USD.")] = None,
+    run_id: Annotated[str | None, typer.Option(help="Name of the LLM cache file.")] = None,
+) -> None:
+    """Complaint routing, the complaint flag and the vulnerability flag -> risk_eval.md."""
+    from triage_bench.risk.run import run_risk
+
+    state = _state(ctx)
+    cfg = state.config
+    client = make_llm_client(cfg, state.llm_mode.value, run_id or "risk")
+    with _llm_errors():
+        summary = run_risk(cfg, client, gated_runner(client, yes, budget, cfg), log=typer.echo)
+    typer.echo(f"Wrote {cfg.results_dir / 'risk_eval.md'}")
+    typer.echo(f"Vulnerability labels: {summary['vulnerability']['status']}.")
     _print_usage(client)
 
 
