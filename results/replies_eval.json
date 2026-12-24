@@ -1,13 +1,13 @@
 {
-  "api_equivalent_cost_usd": 0.123362,
+  "api_equivalent_cost_usd": 0.122472,
   "claim_groundedness": {
-    "high": 0.9773817803314409,
-    "k": 488,
-    "low": 0.9444734196892661,
-    "n": 506,
-    "value": 0.9644268774703557
+    "high": 0.9787933580833423,
+    "k": 486,
+    "low": 0.9465453091426128,
+    "n": 503,
+    "value": 0.9662027833001988
   },
-  "cost_per_1k_replies_usd": 1.2336,
+  "cost_per_1k_replies_usd": 1.2247,
   "deferral_when_covered": {
     "high": 0.49946880378677255,
     "k": 37,
@@ -38,19 +38,19 @@
   "n_drafted": 100,
   "n_requested": 100,
   "policy_invention_rate": {
-    "high": 0.14998107700948735,
-    "k": 8,
-    "low": 0.04109346148438061,
+    "high": 0.13749514739073504,
+    "k": 7,
+    "low": 0.03431926106727266,
     "n": 100,
-    "value": 0.08
+    "value": 0.07
   },
   "provider": "claude_code",
   "reply_groundedness": {
-    "high": 0.8990471151119521,
-    "k": 84,
-    "low": 0.7557973061072976,
+    "high": 0.9069401471634337,
+    "k": 85,
+    "low": 0.7671644040916763,
     "n": 100,
-    "value": 0.84
+    "value": 0.85
   },
   "split": "val",
   "templates": {

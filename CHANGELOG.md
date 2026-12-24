@@ -26,3 +26,18 @@
 - Formal-complaint keyword flag, measured on Banking77 and CFPB.
 - `triage-bench risk pool` and `triage-bench risk evaluate`; `results/risk_eval.md`; `docs/RISK.md`.
 - Pending: the CFPB archive files (manual browser download), then the pool, complaint results, and Joshua's labels.
+- Follow-up: real institution names are redacted from CFPB narratives before saving or sending them to a model (D18); the sample is every distinct narrative in the May and June 2026 exports, 14,862 (D19, D21).
+
+## Stage 8: Streamlit demo
+
+- `app/streamlit_app.py`: free live path (`embed_lr` head plus keyword checks) that works with no key and no network beyond the encoder download; the escalate/automate decision with every reason; draft replies with citations; a Results tab.
+- Ten showcase examples in `app/examples.yaml`, precomputed once with the full LLM pipeline (`triage-bench demo precompute --yes`) into `app/cache/showcase.json` and labelled "Precomputed with <model> on <date>".
+- Optional visitor API key, held in session memory only.
+- Deployment: `uv.lock` for Streamlit Community Cloud, `Dockerfile` for Hugging Face Spaces, `.streamlit/config.toml`. The model head is 111 KB; the encoder downloads on start.
+
+## Stage 9: report, verify, README memo, METHODS and DECISIONS
+
+- `triage-bench report` regenerates summaries, escalation, figures, `run_manifest.json`, the A/B sample-size file and the README's generated blocks.
+- `triage-bench verify` retrains local models, replays every LLM call from the committed cache into a temporary directory, and diffs every results file (PASS/FAIL/SKIP per file).
+- README written as a product memo; every number comes from a generated block and is tested against `results/`.
+- `docs/METHODS.md`; `docs/DECISIONS.md` D14 to D19; repo-wide branding test.

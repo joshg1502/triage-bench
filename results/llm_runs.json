@@ -1,6 +1,6 @@
 {
   "llm_fewshot_knn": {
-    "api_equivalent_cost_usd": 0.284951,
+    "api_equivalent_cost_usd": 0.278072,
     "confidence_method": "stated",
     "errors": 0,
     "model": "haiku",
@@ -12,7 +12,7 @@
     "template_version": "fs-v2"
   },
   "llm_zeroshot": {
-    "api_equivalent_cost_usd": 0.259332,
+    "api_equivalent_cost_usd": 0.249824,
     "confidence_method": "stated",
     "errors": 0,
     "model": "haiku",

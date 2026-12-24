@@ -168,11 +168,28 @@ class LLMClient:
         self.usage.add(resp)
         return resp
 
+    # Live calls that failed were never cached, so a replay cannot tell them from calls that
+    # never ran. `verify` sets this to treat a miss as the failure it was in the live run and
+    # reports the count; any miss that was not a live failure changes the results and fails
+    # the diff.
+    misses_as_failures: bool = False
+    replay_misses: int = 0
+    miss_labels: tuple[str, ...] = ()
+
     def _safe(self, req: LLMRequest) -> Result:
         try:
             return self.complete(req)
-        except CacheMissError:
-            raise
+        except CacheMissError as e:
+            if not self.misses_as_failures:
+                raise
+            with self.usage._lock:
+                self.replay_misses += 1
+                self.miss_labels = (
+                    *self.miss_labels,
+                    f"{req.label} ({req.template_version}, sample {req.sample_index})",
+                )
+                self.usage.failures += 1
+            return e
         except LLMError as e:
             with self.usage._lock:
                 self.usage.failures += 1
@@ -224,7 +241,7 @@ class LLMClient:
         pilot = missing[:pilot_calls]
         before = self.usage.cost_usd
         start = time.perf_counter()
-        self.complete_many(pilot)
+        pilot_results = self.complete_many(pilot)
         spent = self.usage.cost_usd - before
         per_call = spent / max(len(pilot), 1)
         rest = len(missing) - len(pilot)
@@ -242,4 +259,8 @@ class LLMClient:
             )
         if not yes and interactive and confirm and not confirm("Continue with the full run?"):
             raise UsageNotConfirmedError("Stopped after the pilot.")
-        return self.complete_many(reqs)
+        # Reuse the pilot's results so their cost is not counted a second time as cache hits.
+        done = {id(r): res for r, res in zip(pilot, pilot_results, strict=True)}
+        rest_reqs = [r for r in reqs if id(r) not in done]
+        rest_iter = iter(self.complete_many(rest_reqs))
+        return [done[id(r)] if id(r) in done else next(rest_iter) for r in reqs]

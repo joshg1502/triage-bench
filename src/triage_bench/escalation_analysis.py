@@ -119,6 +119,16 @@ def run_escalation(
     )
     path = (cfg.results_dir if test_out is not None else vdir) / "escalation.md"
     path.write_text(md)
+    rec = {
+        "policy": recommended,
+        "threshold": thresholds[recommended],
+        "target_accuracy": target,
+        "coverage_tolerance": tol,
+        "rule": "cheapest policy within the tolerance of the best validation coverage",
+    }
+    (path.parent / "recommendation.json").write_text(
+        json.dumps(rec, indent=2, sort_keys=True) + "\n"
+    )
     log(f"Recommended policy: {recommended} at threshold {thresholds[recommended]:.3f}")
     log(f"Wrote {path}")
     return {"target": target, "thresholds": thresholds, "recommended": recommended}

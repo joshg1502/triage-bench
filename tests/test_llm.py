@@ -235,6 +235,23 @@ def test_usage_gate(tmp_path: Path) -> None:
     assert len(m.gated_run(reqs, yes=False, budget_usd=0)) == 30
 
 
+def test_usage_gate_counts_pilot_once(tmp_path: Path) -> None:
+    reqs = [req(f"p{i}") for i in range(12)]
+    c = LLMClient("costly", "m", ResponseCache(tmp_path, "g2"), "auto", CostlyMock, prices=PRICES)
+    out = c.gated_run(reqs, yes=True, budget_usd=10, pilot_calls=4, log=lambda _: None)
+    assert len(out) == 12 and c.usage.calls == 12 and c.usage.cache_hits == 0
+    assert [r.text for r in out] == [c.complete(r).text for r in reqs]  # order kept
+
+
+def test_replay_miss_as_failure(tmp_path: Path) -> None:
+    c = LLMClient("mock", "mock", ResponseCache(tmp_path, "r"), "replay", MockProvider)
+    with pytest.raises(CacheMissError):
+        c.complete_many([req("x")])
+    c.misses_as_failures = True
+    out = c.complete_many([req("x")])
+    assert isinstance(out[0], CacheMissError) and c.replay_misses == 1 and c.miss_labels
+
+
 # ----------------------------------------------------------------------------- claude_code
 
 

@@ -1,0 +1,187 @@
+{
+  "cache_files": {
+    "replies-val.jsonl": {
+      "api_equivalent_cost_usd": 0.1225,
+      "entries": 200,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "9d3aeeb72a06b07aec5969f0e51fefc306c286a6068bb3e0c6fb6dc979199cdb"
+    },
+    "risk-pool.jsonl": {
+      "api_equivalent_cost_usd": 0.0039,
+      "entries": 6,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "f04940916a1d2089ad18ed2e4285d22563f99915114c47d26d91837c948cbcd5"
+    },
+    "risk.jsonl": {
+      "api_equivalent_cost_usd": 0.4596,
+      "entries": 1355,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "779d94c11c2c48ddd64135d35244bc540026998c5999848b8c132bb83b0cf322"
+    },
+    "showcase.jsonl": {
+      "api_equivalent_cost_usd": 0.0151,
+      "entries": 30,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "dff588b1487854730bebe213f2c9f50286cf575cb6e93d259979ea0e202522b4"
+    },
+    "test-haiku.jsonl": {
+      "api_equivalent_cost_usd": 0.5279,
+      "entries": 1540,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "71652f5d5efd9711b73d5cd816a66ba5397d453ecbd7e76118905b6759cd3845"
+    },
+    "val-haiku-v2.jsonl": {
+      "api_equivalent_cost_usd": 1.0211,
+      "entries": 3166,
+      "final_run": true,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "1b1deabef49d7524bf90436955cc41bc21a0023417767156c8b54d3ad39191e7"
+    },
+    "val-haiku.jsonl": {
+      "api_equivalent_cost_usd": 0.9438,
+      "entries": 3048,
+      "final_run": false,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "c5cb658f715aed5f6c44ef5e2b48665bff53c91817ae3e868adbf64a8cee3087"
+    },
+    "val-pilot-haiku.jsonl": {
+      "api_equivalent_cost_usd": 0.0553,
+      "entries": 154,
+      "final_run": false,
+      "model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "sha256": "e9f932ef51fe2017e159dae177eb244f900875afac1e5c52764df8e79c158c85"
+    },
+    "val-pilot-sonnet.jsonl": {
+      "api_equivalent_cost_usd": 0.9315,
+      "entries": 154,
+      "final_run": false,
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "sha256": "e6aff710835386b807496c5ee25e6977cffe010f527bab6176fd16451a0fad46"
+    }
+  },
+  "dataset_sha256": {
+    "banking77": {
+      "test.parquet": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+      "train.parquet": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a"
+    },
+    "cfpb": {
+      "candidates_by_family": {
+        "Checking or savings account": 6310,
+        "Credit card": 5792,
+        "Money transfer": 2760
+      },
+      "date_range": [
+        "2026-05-01",
+        "2026-06-30"
+      ],
+      "families": {
+        "Checking or savings account": [
+          "Checking or savings account"
+        ],
+        "Credit card": [
+          "Credit card"
+        ],
+        "Money transfer": [
+          "Money transfer, virtual currency, or money service"
+        ]
+      },
+      "n_requested": 20000,
+      "raw_files": {
+        "CCDB_Export_18_May_2026.zip": "311fe537afac63230d52f41529bb91361ce5a9844d7450866538bb0456bceade",
+        "CCDB_Export_19_June_2026.zip": "3021c8af9eeed4971a92f15be21c7ce08cf3c1337151de255e5b12bf782049df"
+      },
+      "redaction": "institution names replaced with [BANK] (DECISIONS.md D18)",
+      "sample_by_family": {
+        "Checking or savings account": 6310,
+        "Credit card": 5792,
+        "Money transfer": 2760
+      },
+      "sample_sha256": "9ac66cfa18cb0f009e714714a6363fc3167b2c8d485bd1191877e989b911bea3",
+      "seed": 42,
+      "source": "CFPB Consumer Complaint Database narratives archive (FOIA reading room)",
+      "source_page": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/"
+    },
+    "cfpb_llm_sample": "8e558ff5b574902598642c5793c57e14ae876ce6c9d0c7a0367dfbc338262c76",
+    "vulnerability_candidates": "aa0fd4caa6d1c895391fc616460df91434409306bef7a142c26016b9bfa03d8d"
+  },
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "git_commit": "bdc2b2c77b1b31b3b07e572b56122889ccd09078",
+  "llm": {
+    "model_alias": "haiku",
+    "model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "note": "The owner's runs used the claude_code provider and needed no API key.",
+    "provider": "claude_code"
+  },
+  "llm_spend_api_equivalent_usd": {
+    "all_cache_files_total": 4.0807,
+    "final_run_total": 2.1501,
+    "note": "API-equivalent figures reported by the provider; the owner's claude_code runs were covered by a Claude subscription, not billed per token."
+  },
+  "packages": {
+    "anthropic": "2.25.0",
+    "httpx": "0.29.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "sentence-transformers": "6.3.0",
+    "statsmodels": "0.15.0",
+    "streamlit": "1.69.0",
+    "torch": "2.16.0"
+  },
+  "python": "3.12.4",
+  "sample_sizes": {
+    "llm_test": {
+      "llm_fewshot_knn": 770,
+      "llm_zeroshot": 770
+    },
+    "llm_val": {
+      "llm_fewshot_knn": 1001,
+      "llm_zeroshot": 1001
+    },
+    "replies_val": 100
+  },
+  "seed": 42,
+  "test_split": {
+    "evaluated_once": true,
+    "live_runs": [
+      {
+        "git_commit": "40dfe2663344aff0431ae27887e7fea18fb02cd7",
+        "llm_mode": "auto",
+        "models": [
+          "tfidf_lr",
+          "embed_lr",
+          "llm_zeroshot",
+          "llm_fewshot_knn"
+        ],
+        "timestamp": "2026-12-24T20:44:01+00:00"
+      }
+    ]
+  }
+}

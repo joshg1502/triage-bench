@@ -4,14 +4,14 @@
 
 | Metric | Value |
 |---|---|
-| **Policy invention rate** (replies with any unsupported policy claim) | **8.0% [4.1, 15.0] (8 of 100)** |
-| Replies with every claim supported | 84.0% [75.6, 89.9] (84 of 100) |
-| Claims supported (claim level) | 96.4% [94.4, 97.7] (488 of 506) |
+| **Policy invention rate** (replies with any unsupported policy claim) | **7.0% [3.4, 13.7] (7 of 100)** |
+| Replies with every claim supported | 85.0% [76.7, 90.7] (85 of 100) |
+| Claims supported (claim level) | 96.6% [94.7, 97.9] (486 of 503) |
 | Replies citing an article that was not retrieved | 0.0% [0.0, 3.7] (0 of 100) |
 | Says a colleague will follow up, when the KB does not cover the true intent | 71.4% [35.9, 91.8] (5 of 7) |
 | Says a colleague will follow up, when the KB covers the true intent | 39.8% [30.4, 49.9] (37 of 93) |
 | Errors | 0 |
-| API-equivalent cost per 1,000 replies (draft + judge) | $1.23 |
+| API-equivalent cost per 1,000 replies (draft + judge) | $1.22 |
 
 ## Human agreement with the judge
 

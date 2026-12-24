@@ -1,0 +1,7 @@
+{
+  "coverage_tolerance": 0.01,
+  "policy": "embed_lr",
+  "rule": "cheapest policy within the tolerance of the best validation coverage",
+  "target_accuracy": 0.97,
+  "threshold": 0.528998
+}
