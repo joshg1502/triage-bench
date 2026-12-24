@@ -1,0 +1,10 @@
+{
+  "target_accuracy": 0.97,
+  "thresholds": {
+    "embed_lr": 0.528998,
+    "ensemble_agree": 0.35,
+    "llm_fewshot_knn": 0.75,
+    "llm_zeroshot": 0.85,
+    "tfidf_lr": 0.638409
+  }
+}

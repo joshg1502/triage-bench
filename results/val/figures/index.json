@@ -1,0 +1,13 @@
+{
+  "split": "val",
+  "files": [
+    "confusion_top.png",
+    "confusion_top.svg",
+    "cost_vs_accuracy.png",
+    "cost_vs_accuracy.svg",
+    "reliability.png",
+    "reliability.svg",
+    "selective_prediction.png",
+    "selective_prediction.svg"
+  ]
+}
