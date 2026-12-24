@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import zipfile
 from collections.abc import Iterator
 from pathlib import Path
@@ -50,6 +51,124 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
     ),
 }
 COLUMNS = list(COLUMN_ALIASES)
+OPTIONAL_ALIASES: dict[str, tuple[str, ...]] = {"company": ("Company", "company")}
+
+# Real institution names are redacted from narratives before anything is saved or sent to a
+# model, so no real bank's name ends up in the repo (PRD §0; DECISIONS.md D18). CFPB already
+# masks personal details as XXXX; institutions become [BANK].
+REDACTION = "[BANK]"
+_INSTITUTIONS_ANY_CASE = (
+    "jp ?morgan( chase)?",
+    "chase",
+    "citi",
+    "goldman",
+    "capitol one",
+    "wellsfargo",
+    "bofa",
+    "wells fargo",
+    "bank of america",
+    "boa",
+    "citibank",
+    "citi bank",
+    "citigroup",
+    "capital one",
+    "cap one",
+    "american express",
+    "amex",
+    "synchrony",
+    "paypal",
+    "venmo",
+    "cash ?app",
+    "zelle",
+    "goldman sachs",
+    "marcus",
+    "apple card",
+    "navy federal",
+    "usaa",
+    "td bank",
+    "truist",
+    "barclays",
+    "barclaycard",
+    "pnc",
+    "sofi",
+    "robinhood",
+    "huntington",
+    "bmo",
+    "fifth third",
+    "keybank",
+    "key bank",
+    "coinbase",
+    "western union",
+    "moneygram",
+    "remitly",
+    "xoom",
+    "affirm",
+    "klarna",
+    "afterpay",
+    "moneylion",
+    "netspend",
+    "green dot",
+    "comerica",
+    "santander",
+    "hsbc",
+    "revolut",
+    "monzo",
+    "n26",
+    "varo",
+    "credit one",
+    "comenity",
+    "bread financial",
+    "discover (card|bank|it|checking|savings|credit|account|personal|student)",
+    "u\\.?s\\.? bank",
+    "us bancorp",
+    "citizens bank",
+    "regions bank",
+    "ally bank",
+    "chime",
+    "bilt",
+    "atlanticus",
+    "mercury bank",
+    "stripe",
+    "square cash",
+    "early warning",
+)
+_INSTITUTIONS_EXACT_CASE = (
+    "Discover",
+    "DISCOVER",
+    "Ally",
+    "ALLY",
+    "Wise",
+    "WISE",
+    "Current",
+    "Square",
+    "Block",
+    "Regions",
+    "Citizens",
+    "Experian",
+    "Equifax",
+    "TransUnion",
+)
+_RX_ANY = re.compile(r"\b(" + "|".join(_INSTITUTIONS_ANY_CASE) + r")('s)?\b", re.IGNORECASE)
+_RX_EXACT = re.compile(r"\b(" + "|".join(_INSTITUTIONS_EXACT_CASE) + r")('s)?\b")
+_SUFFIXES = re.compile(
+    r"\b(inc|llc|l\.l\.c|corp|corporation|company|co|financial|holdings?|n\.a|national "
+    r"association|group|bancorp|the|usa|us|services?|technologies|markets|dba)\b\.?|[,&.]",
+    re.IGNORECASE,
+)
+
+
+def company_core(company: str) -> str:
+    core = re.sub(r"\s+", " ", _SUFFIXES.sub(" ", company)).strip()
+    return core if len(core) >= 4 else ""
+
+
+def redact_institutions(text: str, company: str = "") -> str:
+    out = text
+    core = company_core(company) if company else ""
+    if core:
+        out = re.sub(rf"\b{re.escape(core)}('s)?\b", REDACTION, out, flags=re.IGNORECASE)
+    out = _RX_ANY.sub(REDACTION, out)
+    return _RX_EXACT.sub(REDACTION, out)
 
 
 def _rename(df: pd.DataFrame) -> pd.DataFrame:
@@ -61,11 +180,17 @@ def _rename(df: pd.DataFrame) -> pd.DataFrame:
             hit = next((lower[n.lower()] for n in names if n.lower() in lower), None)
         if hit is not None:
             mapping[hit] = std
+    for std, names in OPTIONAL_ALIASES.items():
+        hit = next((c for c in df.columns if c in names), None)
+        if hit is not None:
+            mapping[hit] = std
     out = df.rename(columns=mapping)
+    if "company" not in out.columns:
+        out["company"] = ""
     missing = [c for c in COLUMNS if c not in out.columns]
     if missing:
         raise ValueError(f"CFPB file is missing columns {missing}; found {list(df.columns)[:20]}")
-    return out[COLUMNS]
+    return out[[*COLUMNS, "company"]]
 
 
 def _frames_from_member(z: zipfile.ZipFile, name: str) -> Iterator[pd.DataFrame]:
@@ -124,7 +249,18 @@ def load_candidates(raw_files: list[Path], min_chars: int = 50) -> pd.DataFrame:
         raise ValueError("no usable rows in the CFPB files")
     out = pd.concat(keep, ignore_index=True)
     out["complaint_id"] = out["complaint_id"].astype(str).str.replace(r"\.0$", "", regex=True)
-    return out.drop_duplicates("complaint_id").reset_index(drop=True)
+    out["narrative"] = [
+        redact_institutions(str(t), str(c) if isinstance(c, str) else "")
+        for t, c in zip(out["narrative"], out["company"], strict=True)
+    ]
+    out = out.drop(columns="company").drop_duplicates("complaint_id")
+    # Consumers often file the same narrative more than once (and redaction can make two
+    # narratives identical). Keep the earliest complaint per text so no text appears in two
+    # splits and no identical prompt is sent to the LLM twice.
+    norm = out["narrative"].str.lower().str.replace(r"\s+", " ", regex=True).str.strip()
+    out = out.assign(_n=norm, _id=pd.to_numeric(out["complaint_id"], errors="coerce"))
+    out = out.sort_values(["_id", "complaint_id"]).drop_duplicates("_n")
+    return out.drop(columns=["_n", "_id"]).reset_index(drop=True)
 
 
 def stratified_family_sample(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
@@ -169,6 +305,7 @@ def fetch_cfpb(
         "sample_by_family": sample["family"].value_counts().sort_index().to_dict(),
         "date_range": [str(sample["date_received"].min()), str(sample["date_received"].max())],
         "sample_sha256": sha256_file(out),
+        "redaction": f"institution names replaced with {REDACTION} (DECISIONS.md D18)",
     }
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     log(f"Wrote {len(sample):,} rows to {out}")

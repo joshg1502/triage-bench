@@ -7,17 +7,156 @@
       "n": 1001,
       "value": 0.0
     },
-    "cfpb_recall": null
+    "cfpb_recall": {
+      "high": 0.06577623867810116,
+      "k": 169,
+      "low": 0.04909596252987704,
+      "n": 2972,
+      "value": 0.05686406460296097
+    }
   },
-  "complaints": null,
+  "complaints": [
+    {
+      "accuracy": 0.8142664872139973,
+      "accuracy_hi": 0.82907133243607,
+      "accuracy_lo": 0.7994532301480485,
+      "errors": 0,
+      "macro_f1": 0.7829941446016634,
+      "macro_f1_hi": 0.7997405309011688,
+      "macro_f1_lo": 0.7670775920204966,
+      "model": "tfidf_lr",
+      "n": 2972,
+      "sample": "full test",
+      "target": "family"
+    },
+    {
+      "accuracy": 0.7469879518072289,
+      "accuracy_hi": 0.7831827309236947,
+      "accuracy_lo": 0.7088353413654619,
+      "errors": 0,
+      "macro_f1": 0.7430535250162443,
+      "macro_f1_hi": 0.7776148851094974,
+      "macro_f1_lo": 0.7055791567775893,
+      "model": "tfidf_lr",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "family"
+    },
+    {
+      "accuracy": 0.5417227456258412,
+      "accuracy_hi": 0.559900740242261,
+      "accuracy_lo": 0.5242261103633916,
+      "errors": 0,
+      "macro_f1": 0.4476282902671382,
+      "macro_f1_hi": 0.47136734518272727,
+      "macro_f1_lo": 0.42168976116711204,
+      "model": "tfidf_lr",
+      "n": 2972,
+      "sample": "full test",
+      "target": "issue_label"
+    },
+    {
+      "accuracy": 0.5060240963855421,
+      "accuracy_hi": 0.5522088353413654,
+      "accuracy_lo": 0.463855421686747,
+      "errors": 0,
+      "macro_f1": 0.4660562261992624,
+      "macro_f1_hi": 0.5169935380778788,
+      "macro_f1_lo": 0.39778127589434165,
+      "model": "tfidf_lr",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "issue_label"
+    },
+    {
+      "accuracy": 0.7836473755047106,
+      "accuracy_hi": 0.7987886944818304,
+      "accuracy_lo": 0.769179004037685,
+      "errors": 0,
+      "macro_f1": 0.746554778957187,
+      "macro_f1_hi": 0.7638587492520535,
+      "macro_f1_lo": 0.7287830875321887,
+      "model": "embed_lr",
+      "n": 2972,
+      "sample": "full test",
+      "target": "family"
+    },
+    {
+      "accuracy": 0.7248995983935743,
+      "accuracy_hi": 0.7650602409638554,
+      "accuracy_lo": 0.6847389558232931,
+      "errors": 0,
+      "macro_f1": 0.7191073805410447,
+      "macro_f1_hi": 0.7592195124724042,
+      "macro_f1_lo": 0.6784750557391744,
+      "model": "embed_lr",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "family"
+    },
+    {
+      "accuracy": 0.519179004037685,
+      "accuracy_hi": 0.5380299461641992,
+      "accuracy_lo": 0.5013374831763123,
+      "errors": 0,
+      "macro_f1": 0.4362693476241283,
+      "macro_f1_hi": 0.4578400331710983,
+      "macro_f1_lo": 0.41171191201810314,
+      "model": "embed_lr",
+      "n": 2972,
+      "sample": "full test",
+      "target": "issue_label"
+    },
+    {
+      "accuracy": 0.46987951807228917,
+      "accuracy_hi": 0.5160642570281124,
+      "accuracy_lo": 0.42570281124497994,
+      "errors": 0,
+      "macro_f1": 0.4176561144659095,
+      "macro_f1_hi": 0.46632158180781413,
+      "macro_f1_lo": 0.35736293465351565,
+      "model": "embed_lr",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "issue_label"
+    },
+    {
+      "accuracy": 0.7369477911646586,
+      "accuracy_hi": 0.7751004016064257,
+      "accuracy_lo": 0.6987951807228916,
+      "errors": 0,
+      "macro_f1": 0.7262697729935055,
+      "macro_f1_hi": 0.7618348564891577,
+      "macro_f1_lo": 0.6880524180143498,
+      "model": "llm_zeroshot",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "family"
+    },
+    {
+      "accuracy": 0.2710843373493976,
+      "accuracy_hi": 0.3112449799196787,
+      "accuracy_lo": 0.23092369477911648,
+      "errors": 0,
+      "macro_f1": 0.23414350007049836,
+      "macro_f1_hi": 0.27669029243654913,
+      "macro_f1_lo": 0.18746451425854127,
+      "model": "llm_zeroshot",
+      "n": 498,
+      "sample": "LLM test sample (498)",
+      "target": "issue_label"
+    }
+  ],
   "llm_usage": {
-    "api_equivalent_cost_usd": 0.0,
-    "cache_hits": 0,
+    "api_equivalent_cost_usd": 0.264456,
+    "cache_hits": 798,
     "failures": 0,
-    "input_tokens": 0,
+    "input_tokens": 1683604,
     "live_calls": 0,
-    "model_ids": [],
-    "output_tokens": 0
+    "model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "output_tokens": 195833
   },
   "vulnerability": {
     "categories": [

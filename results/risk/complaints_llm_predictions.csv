@@ -1,0 +1,499 @@
+complaint_id,family,issue_label,pred_family,pred_issue,error,cost_usd
+21773252,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Closing your account,,0.0002948
+21778767,Money transfer,Money was not available when promised,Checking or savings account,Managing an account,,0.00031603
+21787038,Money transfer,Other transaction problem,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00037713
+21789283,Money transfer,Trouble accessing funds in your mobile or digital wallet,Money transfer,Trouble accessing funds in your mobile or digital wallet,,0.00030333
+21789569,Credit card,Problem when making payments,Checking or savings account,Problem with a lender or other company charging your account,,0.00041103000000000005
+21791175,Money transfer,Other,Checking or savings account,Other,,0.00023993000000000002
+21803585,Money transfer,Fraud or scam,Money transfer,Problem with a lender or other company charging your account,,0.0001464
+21835565,Money transfer,Other,Money transfer,Fraud or scam,,0.00025763
+21836000,Money transfer,Other transaction problem,Money transfer,Problem with a company's investigation into an existing problem,,0.00040223000000000006
+21836335,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00038603
+21836386,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00044013000000000006
+21837867,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00028643
+21839077,Credit card,Getting a credit card,Credit card,Problem with a company's investigation into an existing problem,,0.00029332999999999996
+21839780,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Unauthorized transactions or other transaction problem,,0.00036693
+21844465,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00036282999999999997
+21848370,Checking or savings account,Managing an account,Checking or savings account,Fraud or scam,,0.00029573
+21851522,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00032143000000000004
+21858999,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem when making payments,,0.00028843
+21859070,Credit card,Problem when making payments,Checking or savings account,Incorrect information on your report,,0.00032913
+21861989,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Fraud or scam,,0.00022983000000000001
+21862710,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00034933
+21863019,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00027669
+21865001,Credit card,Fees or interest,Credit card,Problem when making payments,,0.00032853000000000005
+21866258,Credit card,Closing your account,Credit card,Closing an account,,0.00042053
+21869891,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00038943
+21870750,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00036803
+21871620,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00031583
+21871682,Money transfer,Fraud or scam,Money transfer,Problem with a company's investigation into an existing problem,,0.00036183
+21874448,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00034593
+21880144,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00025733
+21884339,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Fees or interest,,0.00023073
+21886342,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00040893000000000006
+21889883,Checking or savings account,Managing an account,Credit card,Problem with a purchase shown on your statement,,0.00021623
+21891340,Money transfer,Fraud or scam,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00045913000000000003
+21894266,Credit card,"Other features, terms, or problems",Credit card,Fraud or scam,,0.00026693
+21896035,Checking or savings account,Problem with a lender or other company charging your account,Credit card,Unauthorized transactions or other transaction problem,,0.00020363
+21902312,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a purchase shown on your statement,,0.00031403000000000003
+21903510,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00053343
+21904911,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00036363
+21908416,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00037683
+21910197,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00029723
+21920754,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,6.741e-05
+21922586,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00033063000000000005
+21924009,Credit card,"Other features, terms, or problems",Credit card,"Advertising and marketing, including promotional offers",,0.00031283000000000005
+21932016,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00012938
+21933088,Money transfer,Fraud or scam,Money transfer,Unauthorized transactions or other transaction problem,,0.00030223
+21938106,Credit card,Problem with a purchase shown on your statement,Credit card,Problem when making payments,,0.00047803000000000006
+21938577,Checking or savings account,Managing an account,Money transfer,Fraud or scam,,0.00026393
+21945274,Checking or savings account,Closing an account,Checking or savings account,Closing an account,,0.00037993
+21945717,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00042503
+21950695,Checking or savings account,Problem with a lender or other company charging your account,Credit card,Unauthorized transactions or other transaction problem,,0.00032733
+21952669,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00034763000000000003
+21961305,Checking or savings account,Problem with a lender or other company charging your account,Credit card,Problem with a purchase shown on your statement,,0.00027063
+21961588,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00038783000000000003
+21962855,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00047693
+21973881,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00027693
+21974029,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043213
+21975778,Money transfer,Other,Money transfer,Other transaction problem,,0.00031763
+21979107,Money transfer,Other,Checking or savings account,Fees or interest,,0.00035613
+21981466,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00045642999999999997
+21987441,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00029553
+21987822,Credit card,Fees or interest,Credit card,Fees or interest,,0.00020883000000000002
+21988655,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Closing your account,,0.00024623
+22065338,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00030553000000000004
+22071735,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00041233000000000003
+22072783,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Problem with a company's investigation into an existing problem,,0.00058803
+22073248,Money transfer,Other transaction problem,Money transfer,Other transaction problem,,0.00035663000000000003
+22074836,Credit card,Fees or interest,Credit card,Fees or interest,,0.00030223
+22075306,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00026893
+22075332,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Closing your account,,0.00023403
+22078596,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043833
+22080264,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Other transaction problem,,0.00030233000000000007
+22103802,Money transfer,Fraud or scam,Checking or savings account,"Other features, terms, or problems",,0.00046083000000000007
+22104806,Money transfer,Other,Money transfer,Problem with a company's investigation into an existing problem,,0.00038733
+22108826,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00034153000000000005
+22110371,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00021733
+22114030,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00035483
+22115257,Credit card,Closing your account,Credit card,Closing your account,,0.00035163
+22119820,Money transfer,Fraud or scam,Checking or savings account,Other transaction problem,,0.00027983
+22120248,Checking or savings account,Closing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00035813
+22123231,Money transfer,Fraud or scam,Money transfer,Unauthorized transactions or other transaction problem,,0.00052743
+22147221,Checking or savings account,Managing an account,Checking or savings account,Problem with a purchase shown on your statement,,0.00047163
+22148118,Money transfer,Fraud or scam,Checking or savings account,Problem with a purchase shown on your statement,,0.00041023000000000003
+22154286,Credit card,"Other features, terms, or problems",Credit card,Fees or interest,,0.00020103000000000002
+22160004,Credit card,Fees or interest,Credit card,Fees or interest,,0.00022263000000000003
+22165785,Money transfer,Other transaction problem,Money transfer,Other transaction problem,,0.00039723000000000004
+22170238,Credit card,Problem with a purchase shown on your statement,Credit card,Incorrect information on your report,,0.00020733
+22170753,Checking or savings account,Managing an account,Credit card,Problem with a purchase shown on your statement,,0.00031103
+22171460,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00033533
+22176580,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00045993
+22176726,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00033622999999999997
+22177902,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00044146
+22189117,Credit card,"Other features, terms, or problems",Credit card,Managing an account,,0.00074136
+22189206,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00039463
+22189635,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00036823
+22192731,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00030353
+22197009,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00031373
+22197592,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00019447000000000003
+22198003,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00033503
+22204794,Checking or savings account,Managing an account,Money transfer,Fraud or scam,,0.00027633
+22206471,Checking or savings account,Closing an account,Checking or savings account,Managing an account,,0.00035663000000000003
+22214397,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00044793000000000003
+22218102,Credit card,Problem when making payments,Credit card,Problem with a lender or other company charging your account,,0.00024303
+22221962,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Managing an account,,0.00040363
+22223441,Checking or savings account,Managing an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00030683
+22224257,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00031393
+22225195,Credit card,Fees or interest,Credit card,Problem with a purchase shown on your statement,,0.00029883000000000004
+22227293,Credit card,Problem with a purchase shown on your statement,Credit card,Fraud or scam,,0.00019433
+22227662,Credit card,"Advertising and marketing, including promotional offers",Credit card,Fees or interest,,0.00028323
+22231299,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00042403
+22237890,Credit card,Closing your account,Credit card,Unauthorized transactions or other transaction problem,,0.00020383
+22242138,Checking or savings account,Opening an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00039853
+22242686,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00042833000000000004
+22285619,Money transfer,Other transaction problem,Checking or savings account,Closing an account,,0.00045113
+22286215,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00028873
+22286741,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00024713000000000003
+22289411,Credit card,Problem with a purchase shown on your statement,Credit card,Problem when making payments,,0.00024473
+22290170,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043283000000000004
+22291471,Credit card,"Other features, terms, or problems",Credit card,Fraud or scam,,0.00051793
+22291979,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Unauthorized transactions or other transaction problem,,0.00041683000000000003
+22294465,Checking or savings account,Managing an account,Money transfer,Fraud or scam,,0.00027743
+22294863,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00045983000000000005
+22300889,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a purchase shown on your statement,,0.00036133
+22304501,Credit card,Problem with a purchase shown on your statement,Credit card,Problem when making payments,,0.00030363000000000005
+22305550,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Closing an account,,0.00039353
+22307174,Money transfer,Other,Checking or savings account,Closing your account,,0.00039683000000000003
+22310325,Checking or savings account,Closing an account,Checking or savings account,Fees or interest,,0.00032123000000000004
+22311238,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00038473
+22311486,Credit card,Getting a credit card,Credit card,Fraud or scam,,0.00037233000000000004
+22311595,Money transfer,Fraud or scam,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00039643
+22316110,Checking or savings account,Managing an account,Credit card,Problem with a purchase shown on your statement,,0.00023463
+22318839,Money transfer,Other transaction problem,Money transfer,Other transaction problem,,0.00028022999999999996
+22321085,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00036853
+22322449,Checking or savings account,Managing an account,Credit card,Unauthorized transactions or other transaction problem,,0.00032733
+22324547,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00035523
+22324781,Credit card,Fees or interest,Credit card,Fees or interest,,0.00040023
+22328869,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00032293
+22336659,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Closing an account,,0.00037553
+22340902,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00038663
+22342852,Credit card,Fees or interest,Credit card,Fees or interest,,0.00025423000000000004
+22347432,Credit card,Fees or interest,Credit card,Fees or interest,,0.00026683
+22348268,Credit card,Closing your account,Credit card,Closing an account,,0.00040163000000000004
+22349417,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00031663000000000004
+22349838,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00039543
+22352013,Money transfer,Other,Money transfer,Other transaction problem,,0.00045933
+22352194,Money transfer,Unauthorized transactions or other transaction problem,Credit card,Problem with a company's investigation into an existing problem,,0.00039073
+22352245,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00031113000000000007
+22354987,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00032913
+22358183,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00022993000000000002
+22359010,Credit card,Fees or interest,Credit card,Closing your account,,0.00019913
+22361133,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00033113
+22362815,Credit card,Getting a credit card,Credit card,Problem with a company's investigation into an existing problem,,0.00047422999999999996
+22366045,Credit card,Getting a credit card,Credit card,Problem with a lender or other company charging your account,,0.00029423000000000003
+22369253,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00033773
+22372146,Checking or savings account,Closing an account,Checking or savings account,Closing an account,,0.00035333
+22374665,Credit card,"Other features, terms, or problems",Credit card,Problem with a company's investigation into an existing problem,,0.00052883
+22380804,Money transfer,Other transaction problem,Money transfer,Fraud or scam,,0.00031343
+22382031,Money transfer,Trouble accessing funds in your mobile or digital wallet,Money transfer,Closing your account,,0.00048683000000000005
+22383092,Checking or savings account,Closing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00030543000000000004
+22385621,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00032793000000000004
+22386742,Credit card,Other,Checking or savings account,Other,,0.00037573
+22387591,Checking or savings account,Managing an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00039233000000000003
+22389817,Credit card,Problem with a company's investigation into an existing problem,Credit card,Getting a credit card,,0.00047323
+22393107,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00054243
+22393153,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a lender or other company charging your account,,0.00024003000000000002
+22396469,Money transfer,Trouble accessing funds in your mobile or digital wallet,Money transfer,Closing an account,,0.00035893000000000003
+22400680,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00033587000000000005
+22400994,Credit card,Problem with a purchase shown on your statement,Credit card,Problem when making payments,,0.00011800000000000001
+22401413,Credit card,Fees or interest,Credit card,Incorrect information on your report,,0.00026083
+22401523,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Problem with a company's investigation into an existing problem,,0.00030663
+22402568,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00045173
+22424904,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00028123000000000004
+22426162,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00041833
+22426839,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00014122
+22428418,Money transfer,Other,Checking or savings account,Managing an account,,0.00022103000000000002
+22433915,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00038722999999999996
+22437593,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Other features, terms, or problems",,0.00034463
+22438862,Checking or savings account,Problem caused by your funds being low,Checking or savings account,Fees or interest,,0.00038693
+22440559,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00022003000000000002
+22441895,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00037523
+22442522,Checking or savings account,Closing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00039113
+22446399,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00051993
+22447558,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00036333000000000003
+22448635,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00027663000000000004
+22452764,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00024113
+22461375,Money transfer,Fraud or scam,Checking or savings account,Problem with a purchase shown on your statement,,0.00021493000000000003
+22465430,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00037613
+22509821,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00030013
+22518299,Credit card,Getting a credit card,Credit card,Problem with a company's investigation into an existing problem,,0.00036673
+22519923,Money transfer,Other transaction problem,Checking or savings account,Money was not available when promised,,0.00032023
+22520281,Credit card,"Advertising and marketing, including promotional offers",Credit card,Fees or interest,,0.00013745
+22520719,Credit card,Closing your account,Credit card,Closing your account,,0.00023693
+22520984,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00033253000000000004
+22521365,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00036643
+22522357,Checking or savings account,Opening an account,Checking or savings account,Fraud or scam,,0.00032253
+22522694,Credit card,Closing your account,Credit card,Incorrect information on your report,,0.00034093000000000003
+22534170,Money transfer,Fraud or scam,Money transfer,Other transaction problem,,0.00045793
+22535671,Money transfer,Other transaction problem,Money transfer,Money was not available when promised,,0.00042723
+22537260,Money transfer,Fraud or scam,Checking or savings account,Closing an account,,0.00040403
+22537523,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00032733
+22541316,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00030473
+22542645,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00049133
+22543601,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00026673
+22563742,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Unauthorized transactions or other transaction problem,,0.00043703000000000004
+22566311,Credit card,Getting a credit card,Credit card,Getting a credit card,,0.00022053
+22566703,Credit card,Problem when making payments,Credit card,Problem when making payments,,0.00026643
+22569165,Credit card,Getting a credit card,Credit card,Incorrect information on your report,,0.00028843
+22571185,Credit card,Problem when making payments,Credit card,Managing an account,,0.00038253
+22574986,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00041432999999999997
+22583018,Checking or savings account,Closing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00037993
+22585731,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00022763000000000001
+22585880,Credit card,Fees or interest,Credit card,Fees or interest,,0.00029613
+22585975,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Fraud or scam,,0.00049873
+22595044,Money transfer,Money was not available when promised,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00038022999999999996
+22601981,Credit card,"Other features, terms, or problems",Credit card,Problem with a company's investigation into an existing problem,,0.00035673000000000004
+22604533,Checking or savings account,Other,Checking or savings account,Incorrect information on your report,,0.00020623
+22609034,Money transfer,"Managing, opening, or closing your mobile wallet account",Money transfer,Closing your account,,0.00041383
+22614258,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00034033
+22624076,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00039503
+22625795,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00021663000000000002
+22626315,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00033953
+22634040,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00038403000000000005
+22635442,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00038593
+22636345,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00035283000000000005
+22638352,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00048733
+22643257,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00039073000000000005
+22646439,Checking or savings account,Opening an account,Checking or savings account,Fraud or scam,,0.00019123
+22649201,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00025053
+22659137,Credit card,Getting a credit card,Credit card,Getting a credit card,,0.00026293000000000003
+22659705,Credit card,Fees or interest,Credit card,Fees or interest,,0.00033063
+22661497,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00029623
+22663459,Credit card,Closing your account,Credit card,Closing an account,,0.00035933000000000004
+22664569,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00045013
+22666349,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00041963000000000005
+22666457,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00027953
+22669098,Checking or savings account,Managing an account,Credit card,Incorrect information on your report,,0.00027013
+22671524,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00025343
+22675922,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00047823
+22679821,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00048233
+22682680,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a lender or other company charging your account,,0.00026533000000000004
+22683341,Checking or savings account,Opening an account,Credit card,"Advertising and marketing, including promotional offers",,0.00020653000000000002
+22684562,Credit card,Problem with a purchase shown on your statement,Credit card,Fraud or scam,,0.00025033
+22684865,Credit card,"Other features, terms, or problems",Credit card,Problem with a company's investigation into an existing problem,,0.00030003
+22694169,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00023593
+22694887,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00029193000000000003
+22697234,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00029243
+22698235,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00033653000000000003
+22701479,Credit card,"Other features, terms, or problems",Credit card,"Other features, terms, or problems",,0.00043953
+22705503,Checking or savings account,Managing an account,Checking or savings account,Closing an account,,0.00034009000000000003
+22706202,Checking or savings account,Closing an account,Money transfer,Money was not available when promised,,0.00017891
+22707814,Money transfer,Fraud or scam,Money transfer,Money was not available when promised,,0.00031923000000000005
+22710159,Credit card,Problem with a company's investigation into an existing problem,Credit card,Incorrect information on your report,,0.00034013
+22710333,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Money was not available when promised,,0.00098736
+22733985,Credit card,Trouble using your card,Credit card,"Other features, terms, or problems",,0.00043059
+22746414,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.0007308600000000001
+22747271,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Problem with a purchase shown on your statement,,0.00071486
+22748441,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00034183
+22749403,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Money was not available when promised,,0.00031313
+22749673,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a lender or other company charging your account,,0.00043173
+22751469,Credit card,Getting a credit card,Credit card,Fraud or scam,,0.00019453
+22758866,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00038573
+22761594,Checking or savings account,Managing an account,Credit card,Problem with a company's investigation into an existing problem,,0.00034763000000000003
+22763701,Money transfer,Fraud or scam,Money transfer,"Managing, opening, or closing your mobile wallet account",,0.00024513
+22764457,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00031983
+22768807,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00024603
+22769292,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00032143
+22769420,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00031013
+22770748,Checking or savings account,Managing an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00033633000000000003
+22771009,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00035833
+22776715,Money transfer,Money was not available when promised,Money transfer,Problem with a company's investigation into an existing problem,,0.00040443
+22779625,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00027343
+22783197,Credit card,Closing your account,Credit card,Closing your account,,0.00031763
+22786416,Credit card,Fees or interest,Credit card,Problem with a company's investigation into an existing problem,,0.00055003
+22790325,Checking or savings account,Opening an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00036653
+22804589,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00037213000000000003
+22804677,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a lender or other company charging your account,,0.00026163
+22806708,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.0005094300000000001
+22811566,Money transfer,Other transaction problem,Money transfer,Fraud or scam,,0.00045073
+22818633,Credit card,Problem with a company's investigation into an existing problem,Credit card,Fraud or scam,,0.00042873000000000005
+22830394,Money transfer,Fraud or scam,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00029393
+22839999,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00038962999999999997
+22841135,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00044943000000000007
+22845422,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00039953
+22848208,Money transfer,Other,Money transfer,Money was not available when promised,,0.00042423000000000005
+22848896,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00022213000000000002
+22875898,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Unauthorized transactions or other transaction problem,,0.00041593
+22895509,Credit card,"Other features, terms, or problems",Credit card,"Advertising and marketing, including promotional offers",,0.00034103
+22962416,Checking or savings account,Closing an account,Checking or savings account,Money was not available when promised,,0.00043632999999999996
+22966129,Money transfer,Other,Money transfer,Problem with a company's investigation into an existing problem,,0.00034733
+22966131,Checking or savings account,Managing an account,Credit card,Problem with a purchase shown on your statement,,0.00028703
+22967668,Credit card,Closing your account,Credit card,Incorrect information on your report,,0.00045582999999999995
+22967827,Checking or savings account,Managing an account,Checking or savings account,Managing an account,,0.00029003000000000004
+22969291,Money transfer,Fraud or scam,Checking or savings account,Problem with a purchase shown on your statement,,0.00035913000000000004
+22970618,Money transfer,Other,Checking or savings account,Managing an account,,0.00029602999999999997
+22971091,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00050153
+22976045,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00028743
+22976350,Credit card,Problem when making payments,Credit card,Problem when making payments,,0.00044923
+22979794,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00033913
+22984326,Checking or savings account,Opening an account,Checking or savings account,Incorrect information on your report,,0.00024803
+22985984,Money transfer,Fraud or scam,Credit card,Problem with a purchase shown on your statement,,0.00040753
+22988027,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00037743
+22994075,Money transfer,Fraud or scam,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00039263000000000004
+22994760,Checking or savings account,Managing an account,Checking or savings account,Problem with a purchase shown on your statement,,0.00030753
+22995823,Credit card,Trouble using your card,Credit card,Closing your account,,0.00032313000000000003
+23007904,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00041313
+23012910,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00036702999999999996
+23015952,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00030523
+23017431,Credit card,Fees or interest,Credit card,Fees or interest,,0.00024303
+23030015,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Closing an account,,0.00019863000000000001
+23035633,Money transfer,Other,Money transfer,Fraud or scam,,0.0005410300000000001
+23037770,Credit card,Getting a credit card,Credit card,Getting a credit card,,0.00028673
+23039000,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Fraud or scam,,0.00064306
+23041071,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00035303000000000005
+23042759,Checking or savings account,Closing an account,Checking or savings account,Closing an account,,0.00032123
+23047033,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00035583
+23050375,Credit card,Getting a credit card,Credit card,Fraud or scam,,0.00036123000000000004
+23057839,Credit card,Problem when making payments,Credit card,Incorrect information on your report,,0.00019933
+23059333,Checking or savings account,Managing an account,Checking or savings account,"Other features, terms, or problems",,0.00120676
+23059400,Credit card,"Other features, terms, or problems",Checking or savings account,Problem with a company's investigation into an existing problem,,0.00038976000000000006
+23068513,Money transfer,Trouble accessing funds in your mobile or digital wallet,Money transfer,Problem with a company's investigation into an existing problem,,0.00050516
+23068714,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00025014000000000004
+23070377,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00019323
+23072776,Credit card,Problem when making payments,Credit card,Problem when making payments,,0.00032163000000000005
+23079439,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043993000000000005
+23081227,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00030763000000000003
+23082503,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00033443000000000004
+23083108,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00040473000000000006
+23083224,Checking or savings account,Closing an account,Checking or savings account,Closing an account,,0.00043773
+23083585,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00042563000000000003
+23087041,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00028883
+23095631,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00032463
+23098501,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00033623
+23100214,Checking or savings account,Incorrect information on your report,Credit card,Fraud or scam,,0.00036423
+23100384,Money transfer,Other transaction problem,Money transfer,Problem with a company's investigation into an existing problem,,0.00044313
+23101240,Money transfer,Fraud or scam,Money transfer,Problem with a company's investigation into an existing problem,,0.00038653
+23106770,Credit card,Fees or interest,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043063000000000004
+23109178,Credit card,"Other features, terms, or problems",Credit card,"Other features, terms, or problems",,0.00040553
+23110405,Credit card,Getting a credit card,Credit card,Incorrect information on your report,,0.00034603
+23111450,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00022233000000000002
+23111786,Money transfer,Fraud or scam,Money transfer,Money was not available when promised,,0.00025253
+23113172,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00040003
+23116084,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Managing an account,,0.00037812999999999996
+23116743,Credit card,Closing your account,Checking or savings account,Closing your account,,0.00030173
+23118513,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00052373
+23120025,Checking or savings account,Closing an account,Checking or savings account,"Other features, terms, or problems",,0.00030593000000000005
+23121277,Money transfer,Unauthorized transactions or other transaction problem,Money transfer,Problem with a company's investigation into an existing problem,,0.00040563000000000003
+23124904,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00044223000000000005
+23125789,Money transfer,Unauthorized transactions or other transaction problem,Credit card,Problem with a company's investigation into an existing problem,,0.00046913
+23127236,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00031663
+23129000,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00038793
+23135017,Credit card,Problem with a company's investigation into an existing problem,Credit card,Incorrect information on your report,,0.00029473
+23145831,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00043453000000000003
+23148035,Checking or savings account,Problem with a company's investigation into an existing problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00037203
+23151411,Credit card,"Other features, terms, or problems",Credit card,Unauthorized transactions or other transaction problem,,0.00054023
+23153888,Credit card,Fees or interest,Credit card,Fees or interest,,0.00032583000000000004
+23155209,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00047193
+23155588,Credit card,"Other features, terms, or problems",Credit card,Trouble using your card,,0.00034793
+23159560,Credit card,"Advertising and marketing, including promotional offers",Credit card,Problem with a purchase shown on your statement,,0.00052003
+23162328,Money transfer,Fraud or scam,Checking or savings account,Other,,0.00020013000000000002
+23162463,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00027623000000000003
+23163029,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00035623
+23166978,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00036603000000000004
+23168734,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00032383000000000005
+23169728,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00056043
+23199900,Credit card,"Other features, terms, or problems",Credit card,"Advertising and marketing, including promotional offers",,0.00029733
+23200941,Money transfer,Other,Money transfer,Closing an account,,0.00031592999999999997
+23201163,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00031073
+23201310,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00036703000000000007
+23202100,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00033913000000000004
+23202177,Credit card,Fees or interest,Credit card,Fees or interest,,0.00036233
+23204449,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00028113
+23213529,Checking or savings account,Closing an account,Checking or savings account,Closing your account,,0.00032473
+23215165,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00055283
+23216075,Checking or savings account,Managing an account,Money transfer,Money was not available when promised,,0.00034483
+23221962,Credit card,Problem with a purchase shown on your statement,Credit card,Fraud or scam,,0.00038813000000000004
+23222631,Checking or savings account,Managing an account,Checking or savings account,"Other features, terms, or problems",,0.00029803
+23223748,Credit card,Trouble using your card,Credit card,"Other features, terms, or problems",,0.00034763000000000003
+23228482,Money transfer,Other,Money transfer,"Advertising and marketing, including promotional offers",,0.00043213
+23239037,Credit card,Getting a credit card,Credit card,Trouble using your card,,0.00029003000000000004
+23247750,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00037263
+23261494,Credit card,"Other features, terms, or problems",Credit card,Problem with a purchase shown on your statement,,0.00035883
+23265637,Checking or savings account,Problem with a lender or other company charging your account,Money transfer,Problem with a company's investigation into an existing problem,,0.00033443000000000004
+23265778,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00030663
+23266416,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00040043
+23273316,Checking or savings account,Problem caused by your funds being low,Checking or savings account,Fees or interest,,0.00033233
+23281088,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00038273
+23284599,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00041583
+23285023,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00030673
+23285172,Credit card,Trouble using your card,Checking or savings account,Trouble using your card,,0.00034553000000000003
+23286294,Credit card,Getting a credit card,Credit card,Fraud or scam,,0.00036533
+23298425,Checking or savings account,Managing an account,Checking or savings account,Fees or interest,,0.00020913
+23301071,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00020043
+23304388,Checking or savings account,Managing an account,Checking or savings account,Problem caused by your funds being low,,0.00034533000000000003
+23305996,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00027633000000000003
+23312825,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00033673000000000004
+23313638,Credit card,Problem when making payments,Credit card,Incorrect information on your report,,0.00029693000000000005
+23315522,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00032643000000000006
+23318997,Checking or savings account,Closing an account,Checking or savings account,Closing an account,,0.00043853
+23319986,Checking or savings account,Managing an account,Checking or savings account,Other transaction problem,,0.00041133
+23325936,Credit card,"Other features, terms, or problems",Credit card,"Advertising and marketing, including promotional offers",,0.00031193
+23328348,Checking or savings account,Closing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00041412999999999997
+23330543,Credit card,Problem with a purchase shown on your statement,Checking or savings account,Problem with a purchase shown on your statement,,0.00029973
+23330816,Checking or savings account,Closing an account,Checking or savings account,Money was not available when promised,,0.00041063000000000004
+23331958,Credit card,Closing your account,Credit card,Unauthorized transactions or other transaction problem,,0.00034743
+23335080,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00026963000000000003
+23337172,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00021693000000000003
+23348043,Money transfer,Other,Money transfer,Problem with a company's investigation into an existing problem,,0.00035743
+23349753,Credit card,Fees or interest,Credit card,Fees or interest,,0.00019903
+23351483,Credit card,Incorrect information on your report,Credit card,Incorrect information on your report,,0.00020713
+23354493,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00036353000000000004
+23406714,Checking or savings account,Problem caused by your funds being low,Checking or savings account,Fraud or scam,,0.00039103
+23414660,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00027802999999999997
+23424240,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00034233
+23427418,Credit card,Getting a credit card,Credit card,Fraud or scam,,0.00044063
+23428845,Credit card,Closing your account,Credit card,Closing your account,,0.00027333
+23430062,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00025483
+23430413,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00047483000000000003
+23432881,Money transfer,Money was not available when promised,Money transfer,Problem with a company's investigation into an existing problem,,0.00044463
+23433053,Credit card,Fees or interest,Credit card,Fees or interest,,0.00028403
+23440155,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00022953000000000003
+23441191,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00021633
+23444361,Money transfer,"Managing, opening, or closing your mobile wallet account",Money transfer,"Managing, opening, or closing your mobile wallet account",,0.00049463
+23445039,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00029453
+23445474,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00040503
+23447010,Credit card,Fees or interest,Credit card,Problem when making payments,,0.00031703
+23452586,Money transfer,Fraud or scam,Checking or savings account,Closing your account,,0.00030922999999999996
+23458790,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Managing an account,,0.00027573
+23459604,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00023733
+23462059,Credit card,Closing your account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00037173
+23477531,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00059403
+23479014,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00026033
+23479508,Money transfer,Money was not available when promised,Money transfer,Money was not available when promised,,0.00044973
+23483941,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00022763000000000001
+23484371,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00032153
+23494284,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00033743
+23494767,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00042663
+23494906,Checking or savings account,Managing an account,Checking or savings account,Closing your account,,0.00034923
+23497879,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Closing your account,,0.00021063000000000003
+23499874,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00027143
+23518664,Credit card,Trouble using your card,Credit card,Problem when making payments,,0.00030433
+23521322,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00025403000000000003
+23527789,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00046033
+23528659,Credit card,Fees or interest,Credit card,Incorrect information on your report,,0.00037653000000000003
+23534748,Money transfer,Fraud or scam,Checking or savings account,Other transaction problem,,0.00036643000000000005
+23536560,Money transfer,Fraud or scam,Money transfer,Unauthorized transactions or other transaction problem,,0.00041783
+23539491,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00033413
+23540599,Checking or savings account,Problem caused by your funds being low,Checking or savings account,Fees or interest,,0.00033323
+23541441,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00026703
+23548759,Credit card,Fees or interest,Credit card,Fees or interest,,0.00031023
+23561134,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00027273
+23569329,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00026393
+23571611,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00026773
+23572484,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00022733
+23573946,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00039893000000000003
+23574181,Checking or savings account,Closing an account,Checking or savings account,Fees or interest,,0.00021733
+23576678,Checking or savings account,Managing an account,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00030693
+23576788,Credit card,Getting a credit card,Credit card,Problem when making payments,,0.00025373
+23580317,Money transfer,Fraud or scam,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00039913000000000004
+23580444,Checking or savings account,Problem caused by your funds being low,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00046493
+23581179,Credit card,Closing your account,Credit card,Problem with a lender or other company charging your account,,0.00033813
+23584290,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00025833
+23585237,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Money was not available when promised,,0.00028823
+23589644,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00034252999999999996
+23595668,Money transfer,Fraud or scam,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00031623
+23597073,Checking or savings account,Managing an account,Credit card,Problem with a company's investigation into an existing problem,,0.00036063
+23618268,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a company's investigation into an existing problem,,0.00041983
+23648331,Checking or savings account,Closing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00020393
+23650467,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Managing an account,,0.00033233000000000004
+23652416,Checking or savings account,Managing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00040983
+23652595,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00038123
+23653316,Money transfer,Other,Checking or savings account,Problem with a lender or other company charging your account,,0.00032993
+23654386,Credit card,Problem with a purchase shown on your statement,Credit card,Problem with a purchase shown on your statement,,0.00030613
+23656160,Checking or savings account,Managing an account,Checking or savings account,"Advertising and marketing, including promotional offers",,0.00045793000000000006
+23664423,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00030453
+23668097,Money transfer,Other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00030953
+23669166,Credit card,Closing your account,Credit card,Closing your account,,0.00043983
+23670380,Checking or savings account,Closing an account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00028433000000000006
+23673711,Checking or savings account,Closing an account,Checking or savings account,Fees or interest,,0.00031213
+23675276,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem with a lender or other company charging your account,,0.00049693
+23676184,Checking or savings account,Managing an account,Checking or savings account,Problem with a lender or other company charging your account,,0.00036133
+23679434,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00034283
+23690236,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00035243000000000004
+23692952,Money transfer,Unauthorized transactions or other transaction problem,Checking or savings account,Unauthorized transactions or other transaction problem,,0.00028883
+23693267,Money transfer,Other,Checking or savings account,Closing your account,,0.00020843
+23697799,Checking or savings account,Closing an account,Checking or savings account,Fraud or scam,,0.00029963
+23701224,Checking or savings account,Managing an account,Checking or savings account,Closing your account,,0.00047423000000000007
+23703996,Checking or savings account,Managing an account,Checking or savings account,Money was not available when promised,,0.00020013000000000002
+23706330,Money transfer,Fraud or scam,Checking or savings account,Managing an account,,0.00035683000000000004
+23707343,Credit card,Fees or interest,Credit card,Problem when making payments,,0.00034283
+23708145,Checking or savings account,Problem with a lender or other company charging your account,Checking or savings account,Problem with a purchase shown on your statement,,0.00031753
+23712268,Money transfer,"Managing, opening, or closing your mobile wallet account",Checking or savings account,Opening an account,,0.00026183
+23715990,Money transfer,Trouble accessing funds in your mobile or digital wallet,Checking or savings account,Problem with a company's investigation into an existing problem,,0.00036113
+23717114,Credit card,"Other features, terms, or problems",Credit card,Problem with a company's investigation into an existing problem,,0.00034913
+23717590,Credit card,Problem with a purchase shown on your statement,Credit card,Unauthorized transactions or other transaction problem,,0.00034113000000000004
+23720515,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00033023000000000004
+23722906,Credit card,"Advertising and marketing, including promotional offers",Credit card,"Advertising and marketing, including promotional offers",,0.00020453000000000002
+23724884,Money transfer,Fraud or scam,Checking or savings account,Fraud or scam,,0.00026053000000000003
+23725234,Money transfer,Fraud or scam,Money transfer,Fraud or scam,,0.00036023

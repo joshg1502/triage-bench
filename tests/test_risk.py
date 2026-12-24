@@ -112,6 +112,7 @@ def test_loader_accepts_column_variants(tmp_path: Path) -> None:
         "product",
         "issue",
         "narrative",
+        "company",
     ]
     api = pd.DataFrame(
         {
