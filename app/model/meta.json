@@ -1,0 +1,7 @@
+{
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "C": 30.0,
+  "threshold": 0.528998,
+  "target_accuracy": 0.97,
+  "trained_on": "Banking77 train split (validation held out)"
+}

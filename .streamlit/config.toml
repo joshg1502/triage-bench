@@ -1,0 +1,10 @@
+# Streamlit settings for local runs and Streamlit Community Cloud.
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f6f8b"

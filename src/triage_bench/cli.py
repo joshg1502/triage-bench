@@ -44,11 +44,6 @@ def _state(ctx: typer.Context) -> State:
     return state
 
 
-def _not_yet(stage: int) -> None:
-    typer.secho(f"Not implemented yet (build stage {stage}).", fg=typer.colors.YELLOW, err=True)
-    raise typer.Exit(2)
-
-
 @app.callback()
 def main(
     ctx: typer.Context,
@@ -345,8 +340,16 @@ def risk_evaluate(
 
 @app.command()
 def report(ctx: typer.Context) -> None:
-    """Regenerate results/*.md, figures and README tables."""
-    _not_yet(9)
+    """Regenerate results/*.md, figures, README tables and run_manifest.json (no LLM calls)."""
+    from triage_bench.report import run_report
+
+    cfg = _state(ctx).config
+    try:
+        for p in run_report(cfg, log=typer.echo):
+            typer.echo(f"Wrote {p}")
+    except FileNotFoundError as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
 
 
 @app.command()
@@ -370,15 +373,57 @@ def predict(ctx: typer.Context, message: str) -> None:
 @app.command()
 def verify(ctx: typer.Context) -> None:
     """Replay the committed cache, recompute all results and diff against results/."""
-    _not_yet(9)
+    from triage_bench.llm.client import CacheMissError
+    from triage_bench.verify import run_verify
+
+    cfg = _state(ctx).config
+    try:
+        ok = run_verify(cfg, log=typer.echo)
+    except (FileNotFoundError, CacheMissError) as e:
+        typer.secho(f"FAIL: {e}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
+    if not ok:
+        raise typer.Exit(1)
 
 
 @demo_app.command("precompute")
 def demo_precompute(
-    ctx: typer.Context, yes: Annotated[bool, typer.Option("--yes")] = False
+    ctx: typer.Context,
+    yes: Annotated[bool, typer.Option("--yes", help="Confirm real LLM usage.")] = False,
+    run_id: Annotated[str | None, typer.Option(help="Name of the LLM cache file.")] = None,
 ) -> None:
-    """Run the full LLM pipeline on the showcase examples."""
-    _not_yet(8)
+    """Run the full LLM pipeline on the 10 showcase examples; write app/cache/showcase.json."""
+    from triage_bench.demo import export_head, precompute_showcase
+
+    state = _state(ctx)
+    cfg = state.config
+    try:
+        typer.echo(f"Wrote {export_head(cfg)}")
+    except FileNotFoundError as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
+    client = make_llm_client(cfg, state.llm_mode.value, run_id or "showcase")
+    with _llm_errors():
+        payload = precompute_showcase(
+            cfg, client, gated_runner(client, yes, None, cfg), log=typer.echo
+        )
+    typer.echo(
+        f"Wrote app/cache/showcase.json ({len(payload['examples'])} examples, "
+        f"${payload['api_equivalent_cost_usd']:.4f} API-equivalent)."
+    )
+    _print_usage(client)
+
+
+@demo_app.command("export-model")
+def demo_export_model(ctx: typer.Context) -> None:
+    """Write the embed_lr head and threshold used by the hosted demo into app/model/."""
+    from triage_bench.demo import export_head
+
+    try:
+        typer.echo(f"Wrote {export_head(_state(ctx).config)}")
+    except FileNotFoundError as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
 
 
 if __name__ == "__main__":  # pragma: no cover
