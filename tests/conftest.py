@@ -31,3 +31,19 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         shutil.copy(REPO / "data" / "intent_descriptions.yaml", root / "data")
     monkeypatch.setenv("TRIAGE_HOME", str(root))
     return root
+
+
+@pytest.fixture
+def mock_project(project: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """``project`` with the mock LLM provider, fixture data fetched and local models trained."""
+    from typer.testing import CliRunner
+
+    from triage_bench.cli import app
+
+    monkeypatch.setenv("TRIAGE_LLM_PROVIDER", "mock")
+    monkeypatch.setenv("TRIAGE_LLM_MODEL", "mock")
+    r = CliRunner()
+    for args in (["data", "fetch", "--from-dir", str(FIXTURES / "banking77")], ["train"]):
+        res = r.invoke(app, args)
+        assert res.exit_code == 0, res.output
+    return project

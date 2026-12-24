@@ -90,3 +90,28 @@ On validation `ensemble_agree` automated 92.6% against `embed_lr`'s 92.2% (4 mes
 The recommendation rule is therefore: the cheapest policy whose validation coverage at the
 target is within `escalation.coverage_tolerance` (1 point) of the best. It was set before the
 test run, so the test cannot influence the choice.
+
+## D14. Test result against the recommendation (stage 5)
+On test, `embed_lr` at 0.529 reached 96.8% accuracy on automated messages, just under the
+97% target. `ensemble_agree` reached 97.4%. The recommendation was not changed, because
+switching after seeing test results would be selection on the test set. The README reports
+the shortfall and the need for a safety margin.
+
+## D15. Knowledge base and reply evaluation design (stage 6)
+- 25 fictional Northbank articles cover 72 of the 77 intents. Five are left uncovered on
+  purpose (`age_limit`, `country_support`, `fiat_currency_support`,
+  `supported_cards_and_currencies`, `visa_or_mastercard`) so the "a colleague will follow
+  up" path is exercised. Each article lists the intents it covers in its front matter; this
+  is used only to report deferral by coverage, never by the drafter.
+- The predicted intent passed to the drafter comes from `embed_lr` (the recommended
+  policy), not the gold label. Retrieval uses the message plus the predicted intent name.
+- Replies are evaluated on validation only (100 messages, seed 42). The test set is not used.
+- The judge sees only the articles the reply cited, so "supported" means "supported by a
+  cited article", as §6.5 asks. Citations written inline as `[NB-xxx]` count even if they
+  were left out of the JSON list.
+- The judge uses the same model as the drafter (Haiku 5.5). A stronger judge would cost more
+  and still need checking against a person; the 30-reply human review measures the judge
+  directly. Known judge errors are visible in `results/replies_eval.md` (one reply was flagged
+  for "A colleague will follow up", which the rubric says is always supported).
+- Proportions use 95% Wilson intervals, which behave better than the bootstrap for small
+  counts and rates near 0.

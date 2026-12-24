@@ -37,16 +37,6 @@ def _scan(paths: list[Path]) -> list[str]:
     return hits
 
 
-@pytest.fixture
-def mock_project(project: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setenv("TRIAGE_LLM_PROVIDER", "mock")
-    monkeypatch.setenv("TRIAGE_LLM_MODEL", "mock")
-    for args in (["data", "fetch", "--from-dir", str(FIXTURES / "banking77")], ["train"]):
-        r = runner.invoke(app, args)
-        assert r.exit_code == 0, r.output
-    return project
-
-
 def test_resolve_provider(project: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     cfg = Config()
     assert resolve_provider(cfg, "auto") == ("claude_code", "haiku")

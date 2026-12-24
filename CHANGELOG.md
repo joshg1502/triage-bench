@@ -11,3 +11,10 @@
 - Validation summary reviewed by the owner before any test-set run.
 - Test run (Haiku 5.5 via claude_code, run id `test-haiku`): LLMs on a stratified 770-message sample, local models on the full 3,080 and on the same sample. Lock written to `results/test_lock.json`.
 - Test escalation report written; `embed_lr` at 0.529 reached 96.8% accuracy on automated messages on test, just under the 97% target set on validation.
+
+## Stage 6: knowledge base, reply drafting and groundedness evaluation
+
+- 25 fictional Northbank KB articles in `kb/`, each marked fictional.
+- `reply.py` (retrieval, drafting, judge rubric) and `replies_eval.py`; `triage-bench replies evaluate`.
+- `scripts/review_replies.py` for the 30-reply human review; agreement reported as pending until labelled.
+- Validation result: policy invention rate 8.0% [4.1, 15.0] on 100 replies.

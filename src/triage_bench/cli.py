@@ -258,10 +258,34 @@ def escalation(
 def replies_evaluate(
     ctx: typer.Context,
     n: Annotated[int | None, typer.Option(help="Validation messages to draft for.")] = None,
-    yes: Annotated[bool, typer.Option("--yes")] = False,
+    yes: Annotated[bool, typer.Option("--yes", help="Confirm real LLM usage.")] = False,
+    budget: Annotated[float | None, typer.Option(help="Budget cap in USD.")] = None,
+    run_id: Annotated[str | None, typer.Option(help="Name of the LLM cache file.")] = None,
 ) -> None:
     """Draft replies and judge their groundedness."""
-    _not_yet(6)
+    from triage_bench.replies_eval import run_replies, write_outputs
+
+    state = _state(ctx)
+    cfg = state.config
+    client = make_llm_client(cfg, state.llm_mode.value, run_id or "replies-val")
+    with _llm_errors():
+        try:
+            res = run_replies(
+                cfg, client, gated_runner(client, yes, budget, cfg), n, log=typer.echo
+            )
+        except FileNotFoundError as e:
+            typer.secho(str(e), fg=typer.colors.RED, err=True)
+            raise typer.Exit(1) from e
+    for path in write_outputs(cfg, res):
+        typer.echo(f"Wrote {path}")
+    m = res.metrics
+    p = m["policy_invention_rate"]
+    typer.echo(
+        f"Policy invention rate: {100 * p['value']:.1f}% "
+        f"[{100 * p['low']:.1f}, {100 * p['high']:.1f}] ({p['k']} of {p['n']}). "
+        f"Human agreement: {m['human_agreement']['status']}."
+    )
+    _print_usage(client)
 
 
 @app.command()
