@@ -1,0 +1,26 @@
+{
+  "llm_fewshot_knn": {
+    "api_equivalent_cost_usd": 0.377742,
+    "confidence_method": "stated",
+    "errors": 0,
+    "model": "haiku",
+    "model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "n": 1001,
+    "provider": "claude_code",
+    "template_version": "fs-v2"
+  },
+  "llm_zeroshot": {
+    "api_equivalent_cost_usd": 0.336034,
+    "confidence_method": "stated",
+    "errors": 0,
+    "model": "haiku",
+    "model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "n": 1001,
+    "provider": "claude_code",
+    "template_version": "zs-v2"
+  }
+}

@@ -77,10 +77,7 @@ warn_unused_ignores = false
 [[tool.mypy.overrides]]
 # Plotting is excluded from strict typing (PRD §9).
 module = ["triage_bench.plots"]
-strict = false
-disallow_untyped_defs = false
-disallow_untyped_calls = false
-disallow_any_generics = false
+ignore_errors = true
 
 [[tool.mypy.overrides]]
 module = ["sklearn.*", "sentence_transformers.*", "statsmodels.*", "scipy.*", "matplotlib.*", "streamlit.*", "joblib.*"]

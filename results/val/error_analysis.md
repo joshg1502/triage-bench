@@ -1,4 +1,4 @@
-# Error analysis: `embed_lr` on val (full val set)
+# Error analysis: `embed_lr` on val (full val set, all models (1001 messages))
 
 The 15 most frequent (gold → predicted) confusions out of 1001 messages.
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -9,7 +11,10 @@ from typing import Annotated
 
 import typer
 
+from triage_bench.classifiers.llm import Runner
 from triage_bench.config import Config
+from triage_bench.llm.base import LLMError, LLMRequest, LLMResponse
+from triage_bench.llm.client import LLMClient
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 data_app = typer.Typer(no_args_is_help=True, help="Fetch datasets.")
@@ -95,27 +100,123 @@ def evaluate(
     split: Annotated[str, typer.Option(help="val or test.")] = "val",
     models: Annotated[list[str] | None, typer.Option(help="Models to evaluate.")] = None,
     llm_sample: Annotated[
-        int | None, typer.Option(help="LLM sample size per class (x 77 messages).")
+        int | None,
+        typer.Option(help="LLM sample size per class (x 77). 0 = whole split. Test default 10."),
     ] = None,
+    self_consistency: Annotated[
+        bool, typer.Option(help="On val: compare stated confidence with self-consistency.")
+    ] = True,
+    budget: Annotated[
+        float | None, typer.Option(help="Abort if the projected API-equivalent cost exceeds this.")
+    ] = None,
+    run_id: Annotated[str | None, typer.Option(help="Name of the LLM cache file to write.")] = None,
     yes: Annotated[bool, typer.Option("--yes", help="Confirm LLM usage.")] = False,
 ) -> None:
     """Evaluate classifiers on a split and write the benchmark, McNemar and error reports."""
-    from triage_bench.pipeline import LOCAL_MODELS, predict_local, summarise
+    from triage_bench.pipeline import (
+        ALL_MODELS,
+        LOCAL_MODELS,
+        llm_sample_ids,
+        predict_llm,
+        predict_local,
+        self_consistency_study,
+        summarise,
+    )
 
     if split not in ("val", "test"):
         raise typer.BadParameter("split must be val or test")
     state = _state(ctx)
     cfg = state.config
     names = models or list(LOCAL_MODELS)
+    unknown = set(names) - set(ALL_MODELS)
+    if unknown:
+        raise typer.BadParameter(f"unknown models {sorted(unknown)}; choose from {ALL_MODELS}")
     local = [m for m in names if m in LOCAL_MODELS]
     llm = [m for m in names if m not in LOCAL_MODELS]
-    if llm:
-        _not_yet(3)
+    live_test = split == "test" and state.llm_mode != LLMMode.replay
     if split == "test":
-        _not_yet(5)
+        from triage_bench.summary import validation_summary
+        from triage_bench.testlock import retest_warning
+
+        typer.echo(validation_summary(cfg))
+        if not yes:
+            typer.secho(
+                "Test evaluation not started. Review the validation summary above; the test "
+                "split is used once. Re-run with --yes to run it.",
+                fg=typer.colors.YELLOW,
+                err=True,
+            )
+            raise typer.Exit(1)
+        warning = retest_warning(cfg.results_dir) if live_test else None
+        if warning:
+            typer.secho(warning, fg=typer.colors.RED, err=True)
+    per_class = llm_sample
+    if per_class is None:
+        per_class = 0 if split == "val" else int(cfg.get("eval.llm_sample_per_class"))
+
     predict_local(cfg, split, local, log=typer.echo)
-    bench = summarise(cfg, split, names, llm, llm_sample)
+    if llm:
+        with _llm_errors():
+            client = make_llm_client(cfg, state.llm_mode.value, run_id)
+            runner = gated_runner(client, yes, budget, cfg)
+            ids = llm_sample_ids(cfg, split, per_class) if per_class > 0 else None
+            predict_llm(cfg, split, llm, client, ids, runner, log=typer.echo)
+            if split == "val" and self_consistency:
+                self_consistency_study(cfg, llm, client, runner, log=typer.echo)
+            client.cache.close()
+            _print_usage(client)
+    bench = summarise(cfg, split, names, llm, per_class)
+    if live_test:
+        from triage_bench.testlock import record_test_run
+
+        record_test_run(cfg.results_dir, cfg.paths.root, names, state.llm_mode.value)
     typer.echo(_bench_summary(bench))
+
+
+def make_llm_client(cfg: Config, mode: str, run_id: str | None) -> LLMClient:
+    from triage_bench.llm.factory import make_client
+
+    return make_client(cfg, mode, run_id)
+
+
+def gated_runner(client: LLMClient, yes: bool, budget: float | None, cfg: Config) -> Runner:
+    cap = float(budget if budget is not None else cfg.get("llm.budget_usd", 10.0))
+    pilot = int(cfg.get("llm.pilot_calls", 20))
+
+    def run(reqs: Sequence[LLMRequest]) -> list[LLMResponse | LLMError]:
+        what = f"{reqs[0].task} ({reqs[0].template_version})" if reqs else "LLM calls"
+        return client.gated_run(
+            reqs,
+            yes=yes,
+            budget_usd=cap,
+            pilot_calls=pilot,
+            log=typer.echo,
+            confirm=typer.confirm,
+            what=what,
+        )
+
+    return run
+
+
+@contextmanager
+def _llm_errors() -> Iterator[None]:
+    from triage_bench.llm.client import BudgetExceededError, UsageNotConfirmedError
+
+    try:
+        yield
+    except (LLMError, UsageNotConfirmedError, BudgetExceededError) as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
+
+
+def _print_usage(client: LLMClient) -> None:
+    u = client.usage.as_dict()
+    typer.echo(
+        f"LLM usage ({client.provider_name}/{client.model}): {u['live_calls']} live calls, "
+        f"{u['cache_hits']} cache hits, {u['input_tokens']:,} input + "
+        f"{u['output_tokens']:,} output tokens, ${u['api_equivalent_cost_usd']:.4f} "
+        f"API-equivalent cost. Models: {', '.join(u['model_ids']) or '-'}."
+    )
 
 
 def _bench_summary(bench: object) -> str:
@@ -137,8 +238,20 @@ def escalation(
     ctx: typer.Context,
     target_accuracy: Annotated[float | None, typer.Option(help="Accuracy target.")] = None,
 ) -> None:
-    """Choose the escalation threshold on validation and report its consequences."""
-    _not_yet(4)
+    """Choose thresholds on validation, report consequences, and draw the figures."""
+    from triage_bench.escalation_analysis import run_escalation
+    from triage_bench.plots import make_all
+
+    cfg = _state(ctx).config
+    try:
+        res = run_escalation(cfg, target_accuracy, log=typer.echo)
+    except FileNotFoundError as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
+    val_dir = cfg.results_dir / "val"
+    make_all(val_dir, val_dir / "figures", "val", res["target"])
+    if (cfg.results_dir / "benchmark.csv").exists():
+        make_all(cfg.results_dir, cfg.results_dir / "figures", "test", res["target"])
 
 
 @replies_app.command("evaluate")
@@ -159,8 +272,20 @@ def report(ctx: typer.Context) -> None:
 
 @app.command()
 def predict(ctx: typer.Context, message: str) -> None:
-    """Classify one message and show the escalation decision."""
-    _not_yet(4)
+    """Classify one message with the free local path and show the escalation decision."""
+    from triage_bench.triage import triage_message
+
+    cfg = _state(ctx).config
+    try:
+        result = triage_message(cfg, message)
+    except FileNotFoundError as e:
+        typer.secho(str(e), fg=typer.colors.RED, err=True)
+        raise typer.Exit(1) from e
+    typer.echo(f"Intent:     {result.intent} (confidence {result.confidence:.3f}, {result.model})")
+    typer.echo("Top 3:      " + ", ".join(f"{n} {c:.2f}" for n, c in result.top3))
+    typer.echo(f"Decision:   {result.decision.action.upper()}")
+    for reason in result.decision.reasons:
+        typer.echo(f"  - {reason}")
 
 
 @app.command()

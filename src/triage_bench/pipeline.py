@@ -24,6 +24,7 @@ import pandas as pd
 
 from triage_bench.classifiers.base import IntentClassifier, Prediction
 from triage_bench.classifiers.embed_lr import EmbedLR
+from triage_bench.classifiers.llm import LLMClassifier, Runner, load_descriptions
 from triage_bench.classifiers.tfidf_lr import TfidfLR
 from triage_bench.config import Config
 from triage_bench.data import load_banking77
@@ -32,9 +33,12 @@ from triage_bench.eval.calibration import expected_calibration_error, reliabilit
 from triage_bench.eval.errors import error_analysis_markdown, top_confused_pairs
 from triage_bench.eval.metrics import accuracy, cost_per_1000, latency_stats, macro_f1
 from triage_bench.eval.stats import bootstrap_ci, mcnemar_all
+from triage_bench.llm.client import LLMClient
 from triage_bench.splits import Splits, make_splits, stratified_sample
 
 LOCAL_MODELS = ("tfidf_lr", "embed_lr")
+LLM_MODELS = ("llm_zeroshot", "llm_fewshot_knn")
+ALL_MODELS = LOCAL_MODELS + LLM_MODELS
 TIMING_N = 200
 PRED_COLUMNS = ["id", "label", "pred", "confidence", "top3", "latency_ms", "cost_usd", "error"]
 
@@ -185,6 +189,152 @@ def predict_local(
         merged.sort_values("model").to_csv(out, index=False)
 
 
+# --------------------------------------------------------------------------- LLM models
+
+
+def build_llm(
+    cfg: Config, name: str, client: LLMClient, runner: Runner | None = None
+) -> LLMClassifier:
+    descriptions = load_descriptions(cfg.paths.data / "intent_descriptions.yaml")
+    k = int(cfg.get("models.llm_fewshot_knn.k")) if name == "llm_fewshot_knn" else 0
+    clf = LLMClassifier(name, client, descriptions, k=k, encoder=encoder_for(cfg), runner=runner)
+    if k:
+        train = load_splits(cfg).train  # the retriever pool is the train split only
+        clf.fit(train["text"].tolist(), train["label"].tolist(), train["id"].tolist())
+    return clf
+
+
+def llm_runs_path(cfg: Config, split: str) -> Path:
+    return split_dir(cfg, split) / "llm_runs.json"
+
+
+def read_llm_runs(cfg: Config, split: str) -> dict[str, Any]:
+    p = llm_runs_path(cfg, split)
+    runs: dict[str, Any] = json.loads(p.read_text()) if p.exists() else {}
+    return runs
+
+
+def confidence_choice(cfg: Config) -> dict[str, str]:
+    """The confidence method chosen per LLM model by the validation calibration study."""
+    p = split_dir(cfg, "val") / "confidence_choice.json"
+    choice: dict[str, str] = json.loads(p.read_text()) if p.exists() else {}
+    return choice
+
+
+def predict_llm(
+    cfg: Config,
+    split: str,
+    names: Sequence[str],
+    client: LLMClient,
+    ids: Sequence[str] | None,
+    runner: Runner | None = None,
+    log: Callable[[str], None] = print,
+) -> None:
+    """Run LLM classifiers on ``split`` (restricted to ``ids`` if given) and save predictions."""
+    df = load_splits(cfg).get(split)
+    if ids is not None:
+        df = df[df["id"].isin(set(ids))].reset_index(drop=True)
+    texts, labels, row_ids = df["text"].tolist(), df["label"].tolist(), df["id"].tolist()
+    # Gold labels are only ever handed to the mock provider, which simulates answers.
+    sim_labels = labels if client.provider_name == "mock" else None
+    runs = read_llm_runs(cfg, split)
+    choice = confidence_choice(cfg)
+    for name in names:
+        clf = build_llm(cfg, name, client, runner)
+        method = choice.get(name, "stated") if split == "test" else "stated"
+        if method == "self_consistency":
+            clf.confidence_method = method
+            clf.n_samples = int(cfg.get("llm.self_consistency.n_samples"))
+        before = client.usage.as_dict()
+        preds = clf.predict(texts, sim_labels, row_ids)
+        after = client.usage.as_dict()
+        write_predictions(cfg, split, name, predictions_frame(df, preds, timed=True))
+        errors = sum(p.label < 0 for p in preds)
+        runs[name] = {
+            "provider": client.provider_name,
+            "model": client.model,
+            "model_ids": after["model_ids"],
+            "template_version": clf.template,
+            "confidence_method": method,
+            "n": len(df),
+            "errors": errors,
+            "api_equivalent_cost_usd": round(
+                after["api_equivalent_cost_usd"] - before["api_equivalent_cost_usd"], 6
+            ),
+        }
+        log(f"  {name}: predicted {len(df)} {split} messages ({errors} errors)")
+    p = llm_runs_path(cfg, split)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(runs, indent=2, sort_keys=True) + "\n")
+
+
+def self_consistency_study(
+    cfg: Config,
+    names: Sequence[str],
+    client: LLMClient,
+    runner: Runner | None = None,
+    log: Callable[[str], None] = print,
+) -> pd.DataFrame:
+    """Compare stated confidence with self-consistency on validation; pick the lower ECE."""
+    n_msgs = int(cfg.get("llm.self_consistency.n_messages"))
+    n_samples = int(cfg.get("llm.self_consistency.n_samples"))
+    bins = int(cfg.get("eval.ece_bins"))
+    val = load_splits(cfg).val
+    per_class = max(1, -(-n_msgs // val["label"].nunique()))
+    sample = stratified_sample(val, per_class, cfg.seed).head(n_msgs)
+    sample = sample.sample(frac=1.0, random_state=cfg.seed).head(n_msgs).sort_values("id")
+    texts, labels, ids = sample["text"].tolist(), sample["label"].tolist(), sample["id"].tolist()
+    sim = labels if client.provider_name == "mock" else None
+    rows: list[dict[str, Any]] = []
+    choice: dict[str, str] = {}
+    for name in names:
+        clf = build_llm(cfg, name, client, runner)
+        first = clf.predict(texts, sim, ids)
+        stated = [p.confidence for p in first]
+        agree = clf.agreement(texts, sim, ids, n_samples, first)
+        correct = [p.label == y for p, y in zip(first, labels, strict=True)]
+        ece_stated = expected_calibration_error(stated, correct, bins)
+        ece_sc = expected_calibration_error(agree, correct, bins)
+        best = "self_consistency" if ece_sc < ece_stated else "stated"
+        choice[name] = best
+        rows.append(
+            {
+                "model": name,
+                "n_messages": len(texts),
+                "n_samples": n_samples,
+                "accuracy": float(sum(correct) / len(correct)),
+                "ece_stated": ece_stated,
+                "ece_self_consistency": ece_sc,
+                "chosen": best,
+            }
+        )
+        log(f"  {name}: ECE stated {ece_stated:.3f} vs self-consistency {ece_sc:.3f} -> {best}")
+    out = split_dir(cfg, "val")
+    out.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(out / "self_consistency.csv", index=False)
+    (out / "confidence_choice.json").write_text(json.dumps(choice, indent=2, sort_keys=True) + "\n")
+    lines = [
+        "# LLM confidence: stated vs self-consistency (validation)",
+        "",
+        f"{len(texts)} stratified validation messages. Self-consistency draws {n_samples} samples "
+        "at the provider's default sampling (temperature cannot be set; see DECISIONS.md) and "
+        "uses the share that agree with the first sample's label. The prediction is the same "
+        "under both methods; only the confidence differs. The method with the lower ECE "
+        "(15 bins) is used for the test run.",
+        "",
+        "| Model | Accuracy | ECE (stated) | ECE (self-consistency) | Chosen |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for r in rows:
+        lines.append(
+            f"| `{r['model']}` | {100 * r['accuracy']:.1f}% | {r['ece_stated']:.3f} | "
+            f"{r['ece_self_consistency']:.3f} | {r['chosen']} |"
+        )
+    (out / "self_consistency.md").write_text("\n".join(lines) + "\n")
+    return df
+
+
 # --------------------------------------------------------------------------- summaries
 
 
@@ -201,8 +351,12 @@ def llm_sample_ids(cfg: Config, split: str, per_class: int) -> list[str]:
 
 
 def benchmark_rows(
-    results: Sequence[ModelResult], timing: pd.DataFrame, cfg: Config
+    results: Sequence[ModelResult],
+    timing: pd.DataFrame,
+    cfg: Config,
+    llm_runs: dict[str, Any] | None = None,
 ) -> pd.DataFrame:
+    llm_runs = llm_runs or {}
     n_boot = int(cfg.get("eval.bootstrap_resamples"))
     bins = int(cfg.get("eval.ece_bins"))
     rows = []
@@ -216,7 +370,12 @@ def benchmark_rows(
         lat_source = ""
         if f["latency_ms"].notna().all() and len(f):
             lat_mean, lat_p95 = latency_stats(f["latency_ms"].tolist())
-            lat_source = "per-call (recorded)"
+            provider = llm_runs.get(r.model, {}).get("provider", "")
+            lat_source = (
+                "claude_code CLI wall-clock (incl. process start-up; not comparable)"
+                if provider == "claude_code"
+                else f"{provider or 'LLM'} per call (recorded)"
+            )
         elif r.model in set(timing.get("model", [])):
             t = timing[timing["model"] == r.model].iloc[0]
             lat_mean, lat_p95 = float(t["mean_ms"]), float(t["p95_ms"])
@@ -330,9 +489,15 @@ def summarise(
     results = list(full)
     matched: list[ModelResult] = []
     if llm_models:
-        per_class = llm_per_class or int(cfg.get("eval.llm_sample_per_class"))
-        ids = set(llm_sample_ids(cfg, split, per_class))
-        label = f"matched LLM sample ({len(ids)} messages)"
+        per_class = (
+            int(cfg.get("eval.llm_sample_per_class")) if llm_per_class is None else llm_per_class
+        )
+        ids = set(llm_sample_ids(cfg, split, per_class) if per_class > 0 else df["id"])
+        if len(ids) == len(df):
+            full = []
+            label = f"full {split} set, all models ({len(ids)} messages)"
+        else:
+            label = f"matched LLM sample ({len(ids)} messages)"
         for m in models:
             f = loaded[m][loaded[m]["id"].isin(ids)].reset_index(drop=True)
             if len(f) != len(ids):
@@ -340,7 +505,7 @@ def summarise(
             matched.append(ModelResult(m, label, f))
         results = matched + full
 
-    bench = benchmark_rows(results, timing, cfg)
+    bench = benchmark_rows(results, timing, cfg, read_llm_runs(cfg, split))
     bench.to_csv(out / "benchmark.csv", index=False)
     (out / "benchmark.md").write_text(benchmark_markdown(bench, split))
 
@@ -352,12 +517,13 @@ def summarise(
         out / "calibration.csv", index=False
     )
 
-    # Error analysis on the best non-LLM model over the full split (most examples).
-    best = (
-        max(full, key=lambda r: accuracy(r.frame["label"].to_numpy(), r.frame["pred"].to_numpy()))
-        if full
-        else primary[0]
-    )
+    # Error analysis on the best non-LLM model over the largest set it was run on.
+    pool = full or [r for r in primary if r.model not in llm_models] or list(primary)
+
+    def _acc(r: ModelResult) -> float:
+        return accuracy(r.frame["label"].to_numpy(), r.frame["pred"].to_numpy())
+
+    best = max(pool, key=_acc)
     pairs = top_confused_pairs(
         best.frame, int(cfg.get("eval.top_confused_pairs")), int(cfg.get("eval.examples_per_pair"))
     )

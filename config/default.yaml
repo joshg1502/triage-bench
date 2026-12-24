@@ -27,13 +27,17 @@ llm:
   concurrency: 4
   max_retries: 4
   pilot_calls: 20
+  budget_usd: 10.0          # abort a step if its projected API-equivalent cost exceeds this
+  effort: low               # reasoning effort for classification calls
   self_consistency:
     n_samples: 3
-    temperature: 0.7
+    # No temperature: neither Claude provider can set it (docs/DECISIONS.md, D7).
     n_messages: 300
 
 escalation:
   target_accuracy: 0.97
+  # Prefer the cheapest policy within this much coverage of the best (fixed before test).
+  coverage_tolerance: 0.01
 
 replies:
   n_eval: 100

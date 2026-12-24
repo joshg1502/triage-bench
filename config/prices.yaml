@@ -7,15 +7,17 @@
 # total_cost_usd that the Claude Code CLI reports.
 currency: USD
 models:
+# Last copied from Anthropic's published list prices on 2026-12-23 (prompts up to 100K
+# tokens). Prompt-cache discounts are ignored, so API costs here are an upper bound.
   claude-haiku-5-5:
-    input_per_mtok: 1.00
-    output_per_mtok: 5.00
+    input_per_mtok: 0.10
+    output_per_mtok: 0.50
   claude-sonnet-5-5:
-    input_per_mtok: 3.00
-    output_per_mtok: 15.00
+    input_per_mtok: 2.00
+    output_per_mtok: 10.00
   claude-opus-5-5:
-    input_per_mtok: 5.00
-    output_per_mtok: 25.00
+    input_per_mtok: 4.00
+    output_per_mtok: 20.00
   mock:
     input_per_mtok: 0.0
     output_per_mtok: 0.0

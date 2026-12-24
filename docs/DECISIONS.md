@@ -37,3 +37,56 @@ Latency for `tfidf_lr` and `embed_lr` is wall-clock time on the owner's laptop C
 M3 Pro), one message at a time with the embedding cache off, over the first 200 messages
 after one warm-up call. It is stored in `timing.csv`, not in the prediction files, because it
 cannot be reproduced exactly. `verify` reports it but does not require it to match.
+
+## D7. Self-consistency uses default sampling, not temperature 0.7 (stage 3)
+The PRD asks for 3 samples at temperature 0.7. Neither Claude provider can set it: the
+Claude Code CLI has no temperature flag (checked against the installed CLI's `--help` and the
+headless docs on 2026-12-22), and the Claude API rejects `temperature`, `top_p` and `top_k` on
+every model from API version `2026-10-21`. Self-consistency therefore draws 3 samples at the
+provider's default sampling, which is stochastic. The cache key still includes temperature
+(recorded as `default`) so a provider that supports it can be added later. The first sample
+is the prediction under both methods; only the confidence differs, so the comparison
+isolates calibration.
+
+## D8. `claude_code` latency is reported separately (stage 3)
+Latency through the Claude Code CLI includes process start-up and Claude Code's own
+overhead (seconds per call), so it is not comparable with direct API latency or with local
+models. Benchmark rows label it "claude_code CLI wall-clock (incl. process start-up; not
+comparable)", and the cost-against-accuracy figure does not use it.
+
+## D9. LLM model: Claude Haiku 5.5 (stage 3)
+A 77-message validation pilot compared Haiku 5.5 and Sonnet 5.5 through `claude_code`
+(`results/val/model_selection/README.md`). Sonnet was 2.6–3.9 points more accurate, inside
+overlapping 95% intervals, at about 18 times the API-equivalent cost per call. The full plan
+needs about 5,000–8,000 calls, so Haiku is the default. The CLI alias `haiku` resolved to
+`claude-haiku-5-5`, the ID recorded in every cache line.
+
+## D10. Reasoning effort `low` for classification (stage 3)
+Haiku 5.5 thinks by default (adaptive thinking cannot be fully disabled through the CLI).
+Classification calls use `--effort low` (API: `output_config.effort = "low"`), which kept
+output to ~300 tokens per call in the pilot. Effort was not swept further; that is listed as
+future work.
+
+## D11. Structured output constrains intents with an enum (stage 3)
+The JSON schema lists the 77 intent names as an `enum`, so structured output should only
+produce valid labels. The label-set validation and single retry from the PRD are still
+implemented and tested, as a second line of defence (for example for OpenAI-compatible
+endpoints that ignore the schema).
+
+## D12. Prompt tuning: intent descriptions v2 (stage 3)
+v1 zero-shot scored 78.5% on validation; error analysis showed descriptions that
+contradicted Banking77's own conventions (for example `get_physical_card` is about finding
+the card PIN). 14 descriptions were rewritten from **training** examples (v2). On all 1,001
+validation messages zero-shot rose to 83.6% (non-overlapping 95% intervals); few-shot moved
+from 92.7% to 92.5% (noise). Both use v2. Self-consistency looked marginally better calibrated
+for few-shot under v1 (ECE 0.074 against 0.076) but worse under v2 (0.087 against 0.074), so
+both classifiers use stated confidence, and the test run needs one call per message.
+Records: `results/val/prompt_tuning/`.
+
+## D13. Recommended escalation policy: cheapest within 1 point of coverage (stage 4)
+The PRD picks a threshold per classifier; it does not say how to pick between classifiers.
+On validation `ensemble_agree` automated 92.6% against `embed_lr`'s 92.2% (4 messages of
+1,001) while needing an LLM call per message, and with the always-human rule the two tie.
+The recommendation rule is therefore: the cheapest policy whose validation coverage at the
+target is within `escalation.coverage_tolerance` (1 point) of the best. It was set before the
+test run, so the test cannot influence the choice.
