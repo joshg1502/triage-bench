@@ -1,0 +1,15 @@
+{
+  "live_test_runs": [
+    {
+      "timestamp": "2026-12-24T20:44:01+00:00",
+      "git_commit": "40dfe2663344aff0431ae27887e7fea18fb02cd7",
+      "models": [
+        "tfidf_lr",
+        "embed_lr",
+        "llm_zeroshot",
+        "llm_fewshot_knn"
+      ],
+      "llm_mode": "auto"
+    }
+  ]
+}
