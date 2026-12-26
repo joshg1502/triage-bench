@@ -243,11 +243,19 @@ def replies_block(cfg: Config) -> str:
         return "_Reply evaluation not run yet._"
     m = json.loads(p.read_text())
     h = m["human_agreement"]
-    human = (
-        f"Judge–human agreement on {h['n']} replies: Cohen's kappa {h['cohen_kappa']:.2f}."
-        if h["status"] != "pending"
-        else "Judge–human agreement: **pending** (Joshua's 30 hand labels are not in yet)."
-    )
+    if h["status"] != "pending":
+        n = h["n"]
+        agree = round(h["agreement"] * n)
+        hum = round(h["human_policy_invention_rate"] * n)
+        jud = round(h["judge_policy_invention_rate_same_items"] * n)
+        human = (
+            f"Judge–human agreement on {n} hand-labelled replies: **{agree} of {n}** "
+            f"({100 * h['agreement']:.0f}%), Cohen's kappa {h['cohen_kappa']:.2f}. "
+            f"Joshua flagged {hum} and the judge flagged {jud}; with so few flags, kappa "
+            f"says little, so see the disagreements in the replies report."
+        )
+    else:
+        human = "Judge–human agreement: **pending** (Joshua's 30 hand labels are not in yet)."
     return (
         f"- Policy invention rate: **{_ci(m['policy_invention_rate'])}** of "
         f"{m['n_drafted']} validation replies had at least one unsupported policy claim.\n"

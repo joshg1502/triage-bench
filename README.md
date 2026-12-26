@@ -56,7 +56,7 @@ an API deployment would be faster. Cost is the API-equivalent price per 1,000 me
 - Policy invention rate: **7.0% [3.4, 13.7]** of 100 validation replies had at least one unsupported policy claim.
 - Claims supported by a cited article: 96.6% [94.7, 97.9].
 - Said a colleague would follow up when the KB did not cover the question: 5 of 7.
-- Judge–human agreement: **pending** (Joshua's 30 hand labels are not in yet).
+- Judge–human agreement on 30 hand-labelled replies: **28 of 30** (93%), Cohen's kappa -0.03. Joshua flagged 1 and the judge flagged 1; with so few flags, kappa says little, so see the disagreements in the replies report.
 <!-- /results:replies -->
 
 **Complaints and vulnerability** ([`results/risk_eval.md`](results/risk_eval.md)):
@@ -81,8 +81,10 @@ an API deployment would be faster. Cost is the API-equivalent price per 1,000 me
    shadow-mode accuracy, above the re-fitted threshold. Expand intent by intent.
 
 What I would not ship yet: automatic replies to customers. The judge found unsupported
-policy claims in a meaningful share of drafts, and the judge itself has not yet been
-checked against a person.
+policy claims in 7% of drafts. Against my hand labels on 30 replies it agreed on 28 and
+disagreed once in each direction, including one invented claim it missed. That is no sign
+of leniency, but 30 replies with one flag each cannot show the judge is reliable; a larger
+labelled sample would be needed before trusting it to gate replies on its own.
 
 Guardrails: always-human intents, the vulnerability flag, the complaint flag, a confidence
 threshold with a safety margin, citations required in every draft, a kill switch, and
