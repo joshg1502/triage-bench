@@ -65,7 +65,7 @@ an API deployment would be faster. Cost is the API-equivalent price per 1,000 me
 - CFPB complaint routing, product family accuracy on 498 test narratives: `tfidf_lr` 74.7%, `embed_lr` 72.5%, `llm_zeroshot` 73.7%.
 - CFPB complaint routing, issue accuracy on 498 test narratives: `tfidf_lr` 50.6%, `embed_lr` 47.0%, `llm_zeroshot` 27.1%.
 - Formal-complaint keyword rule: catches 5.7% [4.9, 6.6] of CFPB complaints and flags 0.0% [0.0, 0.4] of ordinary Banking77 messages.
-- Vulnerability flag: **pending labels** (Joshua's 300 labels are not in yet).
+- Vulnerability flag (complete labels): recall 95.1% [83.9, 98.7], precision 40.6% [31.3, 50.6] on natural messages at the chosen operating point.
 <!-- /results:risk -->
 
 ## What I'd ship first, and what I wouldn't
