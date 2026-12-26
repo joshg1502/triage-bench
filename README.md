@@ -3,6 +3,9 @@
 Northbank is a fictional bank. The customer messages are real (Banking77 and CFPB
 complaints); the bank, its policies and its knowledge base are invented.
 
+**Live demo: [triage-bench.streamlit.app](https://triage-bench.streamlit.app)** (no API key
+needed; type a customer message or pick an example).
+
 ## Summary
 
 <!-- results:headline -->
@@ -120,10 +123,11 @@ With illustrative assumptions (mean time to resolution 10 hours, standard deviat
 
 ## Reproducing this work
 
-**Look.** The demo runs locally with no API key: `uv run streamlit run
-app/streamlit_app.py`. It is ready for Streamlit Community Cloud (entrypoint
-`app/streamlit_app.py`, dependencies from `uv.lock`) or Hugging Face Spaces (the
-`Dockerfile`). It has not been deployed yet.
+**Look.** The demo is live at
+[triage-bench.streamlit.app](https://triage-bench.streamlit.app) (Streamlit Community
+Cloud, entrypoint `app/streamlit_app.py`, dependencies from `uv.lock`, Python 3.12). It
+runs locally with no API key: `uv run streamlit run app/streamlit_app.py`. The
+`Dockerfile` also runs it on Hugging Face Spaces or any container host.
 
 **Verify without a key.**
 
