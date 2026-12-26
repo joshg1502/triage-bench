@@ -297,10 +297,14 @@ def risk_block(cfg: Config) -> str:
             "- Vulnerability flag: **pending labels** (Joshua's 300 labels are not in yet)."
         )
     elif v["metrics"]:
-        op = v["metrics"]["natural"]["operating_point"]
+        m = v["metrics"]
+        op = m["natural"][m.get("chosen_detector", "operating_point")]
+        r = op["recall"]
         lines.append(
-            f"- Vulnerability flag ({v['status']} labels): recall {_ci(op['recall'])}, precision "
-            f"{_ci(op['precision'])} on natural messages at the chosen operating point."
+            f"- Vulnerability flag (LLM yes/no, {v['status']} labels): caught "
+            f"**{r['k']} of {r['n']}** vulnerable customers in the natural messages, recall "
+            f"{_ci(r)}, precision {_ci(op['precision'])}. Chosen after seeing these labels, "
+            "so optimistic."
         )
     return "\n".join(lines)
 

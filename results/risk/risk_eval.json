@@ -167,6 +167,7 @@
       "capability_language"
     ],
     "metrics": {
+      "chosen_detector": "llm_only",
       "n": 300,
       "natural": {
         "keyword_only": {

@@ -27,6 +27,7 @@ from triage_bench.risk.complaints import (
 )
 from triage_bench.risk.vulnerability import (
     CATEGORIES,
+    CHOSEN_DETECTOR,
     RECALL_TARGET,
     SYNTH_PLAN,
     build_pool,
@@ -171,14 +172,17 @@ def vulnerability_markdown(
     t = metrics["threshold"]
     ok = metrics["recall_target_achievable"]
     lines += [
-        f"Recall is the headline metric. The operating point flags a message if the keyword "
-        f"pre-filter fires or the LLM probability is at least {t:.2f}, the highest threshold "
-        f"that reaches recall {RECALL_TARGET:.2f} on the natural (non-synthetic) labelled "
-        f"messages ({metrics['positives_natural']} positives). "
+        "Recall is the headline metric. The chosen flag is the LLM's own yes/no answer: on "
+        f"the natural (non-synthetic) labelled messages ({metrics['positives_natural']} "
+        "positives) it had the highest recall and the highest precision of the options "
+        "below. It was chosen after seeing these labels, so its row is optimistic; a fresh "
+        "labelled sample is needed to confirm it. "
+        f"For comparison, the threshold rule flags a message if the keyword pre-filter fires "
+        f"or the LLM probability is at least {t:.2f}, the highest threshold that reaches "
+        f"recall {RECALL_TARGET:.2f} on the same messages; it is not used. "
         + ("" if ok else f"**Recall {RECALL_TARGET:.2f} is not achievable on this set.** ")
-        + "The threshold is chosen on the same labels it is scored on, so the operating-point "
-        "row is optimistic. The natural set is enriched with keyword hits, so its precision "
-        "is not the precision on live traffic.",
+        + "The natural set is enriched with keyword hits, so its precision is not the "
+        "precision on live traffic.",
         "",
     ]
     for part in ("natural", "synthetic"):
@@ -191,9 +195,14 @@ def vulnerability_markdown(
         ]
         for key, name in (
             ("keyword_only", "Keyword pre-filter"),
-            ("llm_only", "LLM (its own yes/no)"),
+            (
+                "llm_only",
+                "**LLM yes/no (chosen)**"
+                if CHOSEN_DETECTOR == "llm_only"
+                else "LLM (its own yes/no)",
+            ),
             ("keyword_or_llm", "Keyword or LLM"),
-            ("operating_point", f"Operating point (keyword or p >= {t:.2f})"),
+            ("operating_point", f"Threshold rule (keyword or p >= {t:.2f}), not used"),
         ):
             r = m[key]
             lines.append(

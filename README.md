@@ -65,7 +65,7 @@ an API deployment would be faster. Cost is the API-equivalent price per 1,000 me
 - CFPB complaint routing, product family accuracy on 498 test narratives: `tfidf_lr` 74.7%, `embed_lr` 72.5%, `llm_zeroshot` 73.7%.
 - CFPB complaint routing, issue accuracy on 498 test narratives: `tfidf_lr` 50.6%, `embed_lr` 47.0%, `llm_zeroshot` 27.1%.
 - Formal-complaint keyword rule: catches 5.7% [4.9, 6.6] of CFPB complaints and flags 0.0% [0.0, 0.4] of ordinary Banking77 messages.
-- Vulnerability flag (complete labels): recall 95.1% [83.9, 98.7], precision 40.6% [31.3, 50.6] on natural messages at the chosen operating point.
+- Vulnerability flag (LLM yes/no, complete labels): caught **41 of 41** vulnerable customers in the natural messages, recall 100.0% [91.4, 100.0], precision 50.6% [40.0, 61.2]. Chosen after seeing these labels, so optimistic.
 <!-- /results:risk -->
 
 ## What I'd ship first, and what I wouldn't
@@ -95,7 +95,7 @@ weekly monitoring of coverage, misroutes and override rates.
 | Risk | Mitigation |
 |---|---|
 | **Policy invention** in drafted replies | Drafts cite KB articles; a judge checks every claim; agents review every draft; unsupported claims are tracked as the headline safety metric. |
-| **Vulnerable customers** handled by automation | Recall-first flag (keyword pre-filter plus LLM) that forces a person; see [docs/RISK.md](docs/RISK.md) for the FCA context. |
+| **Vulnerable customers** handled by automation | Recall-first flag that forces a person: the LLM detector's yes/no (caught 41 of 41 labelled vulnerable customers, chosen on those labels). The free hosted demo cannot call the LLM, so it uses the keyword pre-filter only (38 of 41). See [docs/RISK.md](docs/RISK.md) for the FCA context. |
 | **Drift** (new products, new phrasing, seasonal spikes) | Track coverage, confidence distribution and agent overrides weekly; re-fit the threshold; retrain from agent-corrected labels. |
 | **Prompt injection** in customer messages | Messages are wrapped as data, prompts say never to follow instructions inside them, outputs are schema-constrained, and nothing is sent without an agent. The showcase includes an injection attempt. |
 | **Cost spikes** | The default path costs nothing per message. LLM calls are gated by a projected-cost check and a budget cap; the LLM would be used only where it measurably helps. |

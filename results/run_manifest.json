@@ -128,7 +128,7 @@
     "vulnerability_candidates": "aa0fd4caa6d1c895391fc616460df91434409306bef7a142c26016b9bfa03d8d"
   },
   "encoder": "BAAI/bge-small-en-v1.5",
-  "git_commit": "dba5d3567e60faf100ffb6de7bb1fed60434825e",
+  "git_commit": "59d55ee19e0311a9e91b6953d1716b76a74717a5",
   "llm": {
     "model_alias": "haiku",
     "model_ids": [

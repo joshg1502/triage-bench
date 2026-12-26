@@ -45,22 +45,22 @@ Candidate pool: 300 messages in `data/vulnerability_candidates.csv`.
 | synthetic | synthetic_hard_negative | 25 |
 | synthetic | synthetic_health | 15 |
 
-Recall is the headline metric. The operating point flags a message if the keyword pre-filter fires or the LLM probability is at least 0.97, the highest threshold that reaches recall 0.95 on the natural (non-synthetic) labelled messages (41 positives). The threshold is chosen on the same labels it is scored on, so the operating-point row is optimistic. The natural set is enriched with keyword hits, so its precision is not the precision on live traffic.
+Recall is the headline metric. The chosen flag is the LLM's own yes/no answer: on the natural (non-synthetic) labelled messages (41 positives) it had the highest recall and the highest precision of the options below. It was chosen after seeing these labels, so its row is optimistic; a fresh labelled sample is needed to confirm it. For comparison, the threshold rule flags a message if the keyword pre-filter fires or the LLM probability is at least 0.97, the highest threshold that reaches recall 0.95 on the same messages; it is not used. The natural set is enriched with keyword hits, so its precision is not the precision on live traffic.
 
 **Natural messages**
 
 | Detector | Recall | Precision | Flag rate |
 |---|---|---|---|
 | Keyword pre-filter | 92.7% [80.6, 97.5] (38/41) | 40.0% [30.7, 50.1] (38/95) | 47.5% [40.7, 54.4] (95/200) |
-| LLM (its own yes/no) | 100.0% [91.4, 100.0] (41/41) | 50.6% [40.0, 61.2] (41/81) | 40.5% [33.9, 47.4] (81/200) |
+| **LLM yes/no (chosen)** | 100.0% [91.4, 100.0] (41/41) | 50.6% [40.0, 61.2] (41/81) | 40.5% [33.9, 47.4] (81/200) |
 | Keyword or LLM | 100.0% [91.4, 100.0] (41/41) | 35.3% [27.2, 44.4] (41/116) | 58.0% [51.1, 64.6] (116/200) |
-| Operating point (keyword or p >= 0.97) | 95.1% [83.9, 98.7] (39/41) | 40.6% [31.3, 50.6] (39/96) | 48.0% [41.2, 54.9] (96/200) |
+| Threshold rule (keyword or p >= 0.97), not used | 95.1% [83.9, 98.7] (39/41) | 40.6% [31.3, 50.6] (39/96) | 48.0% [41.2, 54.9] (96/200) |
 
 **Synthetic messages**
 
 | Detector | Recall | Precision | Flag rate |
 |---|---|---|---|
 | Keyword pre-filter | 51.4% [40.1, 62.6] (37/72) | 92.5% [80.1, 97.4] (37/40) | 40.0% [30.9, 49.8] (40/100) |
-| LLM (its own yes/no) | 100.0% [94.9, 100.0] (72/72) | 96.0% [88.9, 98.6] (72/75) | 75.0% [65.7, 82.5] (75/100) |
+| **LLM yes/no (chosen)** | 100.0% [94.9, 100.0] (72/72) | 96.0% [88.9, 98.6] (72/75) | 75.0% [65.7, 82.5] (75/100) |
 | Keyword or LLM | 100.0% [94.9, 100.0] (72/72) | 93.5% [85.7, 97.2] (72/77) | 77.0% [67.8, 84.2] (77/100) |
-| Operating point (keyword or p >= 0.97) | 58.3% [46.8, 69.0] (42/72) | 93.3% [82.1, 97.7] (42/45) | 45.0% [35.6, 54.8] (45/100) |
+| Threshold rule (keyword or p >= 0.97), not used | 58.3% [46.8, 69.0] (42/72) | 93.3% [82.1, 97.7] (42/45) | 45.0% [35.6, 54.8] (45/100) |

@@ -227,6 +227,7 @@ def test_evaluate_vulnerability_reports_parts() -> None:
     assert m["natural"]["keyword_or_llm"]["recall"]["value"] == 1.0
     assert m["natural"]["keyword_only"]["precision"]["value"] == 0.5
     assert m["synthetic"]["llm_only"]["precision"]["value"] == 0.5
+    assert m["chosen_detector"] == "llm_only"
 
 
 def test_risk_pipeline_with_mock(risk_project: Path) -> None:
