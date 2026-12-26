@@ -50,9 +50,11 @@ wording. `results/risk_eval.md` measures how much the keyword rule misses.
 
 ## What the system does
 
-- **Vulnerability signal → always a person.** The keyword pre-filter or the LLM detector
-  can raise it. Recall is the headline metric, because a missed vulnerable customer costs
-  far more than an unnecessary handover.
+- **Vulnerability signal → always a person.** The LLM detector's yes/no raises it; on the
+  labelled set it caught all 41 vulnerable customers in the natural messages, though it was
+  chosen on those labels (see `results/risk_eval.md`). The free hosted demo cannot call the
+  LLM, so there the keyword pre-filter raises it instead (38 of 41). Recall is the headline
+  metric, because a missed vulnerable customer costs far more than an unnecessary handover.
 - **Formal complaint → always a person.**
 - **Always-human intents** (`config/always_human_intents.yaml`): fraud, lost or stolen cards
   and phones, payments the customer does not recognise, double charges and refund requests.
